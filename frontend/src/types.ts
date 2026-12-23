@@ -223,6 +223,7 @@ export interface CommanderUser {
   email: string;
   name: string;
   role: string;
+  officer_title?: string;
 }
 
 export interface AuthResponse {

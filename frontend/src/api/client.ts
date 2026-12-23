@@ -135,6 +135,12 @@ export const api = {
       { method: 'POST', body: JSON.stringify({ email, password }) },
       true
     ),
+  register: (payload: { name: string; email: string; password: string; security_code: string }) =>
+    jsonFetch<AuthResponse>(
+      apiUrl('/auth/register'),
+      { method: 'POST', body: JSON.stringify(payload) },
+      true
+    ),
   getMe: () => jsonFetch<CommanderUser>(apiUrl('/auth/me')),
   getHealth: () => jsonFetch<{ status: string; app_name?: string }>(apiUrl('/health'), undefined, true),
   trackSos: (incidentId: string) =>

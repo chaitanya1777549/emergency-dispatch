@@ -405,3 +405,85 @@ def test_commander_auth_layer_blocks_unauthenticated_dashboard() -> None:
     body = ok.json()
     assert body["user"]["email"] == "commander@gmail.com"
     assert client.get("/api/auth/me", headers={"Authorization": f"Bearer {body['access_token']}"}).status_code == 200
+
+
+def test_database_security_code_seeded_and_required_for_account_creation(tmp_path) -> None:
+    from app.db import DatabaseStore
+
+    db_file = tmp_path / "test_auth.db"
+    auth_db = DatabaseStore(database_url=f"sqlite:///{db_file}", force_enable=True)
+    assert auth_db.is_connected is True
+
+    codes = auth_db.list_security_codes()
+    assert [c["code"] for c in codes] == ["AP108-EOC-903", "AP108-VSP-901", "AP108-VZM-902"]
+    assert auth_db.verify_commander_login("commander@gmail.com", "commander123") is not None
+
+    # Wrong security code must be rejected with 403
+    bad_user, bad_err, bad_status = auth_db.register_commander(
+        name="Unauthorized Caller",
+        email="fake@gmail.com",
+        password="password123",
+        security_code="WRONG-CODE-999",
+    )
+    assert bad_user is None
+    assert bad_status == 403
+    assert "security code" in (bad_err or "").lower()
+
+    # Valid pre-seeded security code creates user in database & increments used_count
+    created, err, status_code = auth_db.register_commander(
+        name="Dr. Ravi Kumar",
+        email="ravi.vsp@ap108.gov.in",
+        password="secret999",
+        security_code="ap108-vsp-901",
+    )
+    assert status_code == 200 and err is None and created is not None
+    assert created["email"] == "ravi.vsp@ap108.gov.in"
+    assert auth_db.verify_commander_login("ravi.vsp@ap108.gov.in", "wrongpass") is None
+    assert auth_db.verify_commander_login("ravi.vsp@ap108.gov.in", "secret999") is not None
+
+    # Duplicate email must fail with 409
+    dup_user, _, dup_status = auth_db.register_commander(
+        name="Duplicate",
+        email="ravi.vsp@ap108.gov.in",
+        password="secret999",
+        security_code="AP108-VZM-902",
+    )
+    assert dup_user is None and dup_status == 409
+
+    # Reload from SQLite file to verify durable DB persistence of user & used_count
+    reloaded_db = DatabaseStore(database_url=f"sqlite:///{db_file}", force_enable=True)
+    assert reloaded_db.verify_commander_login("ravi.vsp@ap108.gov.in", "secret999") is not None
+    vsp_row = next(c for c in reloaded_db.list_security_codes() if c["code"] == "AP108-VSP-901")
+    assert vsp_row["used_count"] == 1
+    assert vsp_row["last_used_by"] == "ravi.vsp@ap108.gov.in"
+
+    # End-to-end API registration check
+    api_bad = client.post(
+        "/api/auth/register",
+        json={
+            "name": "Fake Officer",
+            "email": "fake2@gmail.com",
+            "password": "password123",
+            "security_code": "INVALID-000",
+        },
+    )
+    assert api_bad.status_code == 403
+
+    api_ok = client.post(
+        "/api/auth/register",
+        json={
+            "name": "Vizianagaram Officer",
+            "email": "vzm.nodal@ap108.gov.in",
+            "password": "vzmPass123",
+            "security_code": "AP108-VZM-902",
+        },
+    )
+    assert api_ok.status_code == 200
+    tok = api_ok.json()["access_token"]
+    assert client.get("/api/state", headers={"Authorization": f"Bearer {tok}"}).status_code == 200
+    # New account can also sign back in via /api/auth/login
+    relogin = client.post(
+        "/api/auth/login",
+        json={"email": "vzm.nodal@ap108.gov.in", "password": "vzmPass123"},
+    )
+    assert relogin.status_code == 200

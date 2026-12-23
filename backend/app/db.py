@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+import hashlib
+import hmac
 import os
+import secrets
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from dotenv import load_dotenv
 from sqlalchemy import (
@@ -21,6 +24,7 @@ from sqlalchemy import (
     create_engine,
     delete,
     select,
+    update,
 )
 from sqlalchemy.engine import Engine
 
@@ -137,14 +141,72 @@ audit_log_table = Table(
     Column("note", Text, nullable=True),
 )
 
+security_codes_table = Table(
+    "ap_security_codes",
+    metadata,
+    Column("code", String(64), primary_key=True),
+    Column("officer_title", String(120), nullable=False),
+    Column("district", String(80), nullable=False),
+    Column("is_active", Boolean, nullable=False, default=True),
+    Column("used_count", Integer, nullable=False, default=0),
+    Column("last_used_by", String(160), nullable=True),
+    Column("last_used_at", DateTime(timezone=True), nullable=True),
+    Column("created_at", DateTime(timezone=True), nullable=False),
+)
+
+commanders_table = Table(
+    "ap_commanders",
+    metadata,
+    Column("email", String(160), primary_key=True),
+    Column("name", String(120), nullable=False),
+    Column("role", String(40), nullable=False, default="COMMANDER"),
+    Column("password_salt", String(128), nullable=False),
+    Column("password_hash", String(128), nullable=False),
+    Column("security_code", String(64), nullable=False),
+    Column("is_active", Boolean, nullable=False, default=True),
+    Column("created_at", DateTime(timezone=True), nullable=False),
+)
+
+DEFAULT_SECURITY_CODES = [
+    {
+        "code": "AP108-VSP-901",
+        "officer_title": "Visakhapatnam District Nodal Officer",
+        "district": "Visakhapatnam",
+    },
+    {
+        "code": "AP108-VZM-902",
+        "officer_title": "Vizianagaram District Nodal Officer",
+        "district": "Vizianagaram",
+    },
+    {
+        "code": "AP108-EOC-903",
+        "officer_title": "AP State EOC Operations Commander",
+        "district": "Visakhapatnam & Vizianagaram",
+    },
+]
+
+
+def _hash_password(password: str, salt_hex: Optional[str] = None) -> Tuple[str, str]:
+    salt = salt_hex or secrets.token_hex(16)
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), bytes.fromhex(salt), 100_000)
+    return salt, digest.hex()
+
+
+def _verify_password(password: str, salt_hex: str, expected_hash_hex: str) -> bool:
+    _, candidate = _hash_password(password, salt_hex)
+    return hmac.compare_digest(candidate.encode("utf-8"), expected_hash_hex.encode("utf-8"))
+
 
 class DatabaseStore:
-    """PostgreSQL (Supabase) / SQLAlchemy state store for AP-108 emergency dispatch."""
+    """PostgreSQL (Supabase) / SQLAlchemy state & auth store for Rakshak-108."""
 
     def __init__(self, database_url: Optional[str] = None, force_enable: bool = False) -> None:
         self.engine: Optional[Engine] = None
         self.is_connected: bool = False
         self.last_error: Optional[str] = None
+        self._mem_codes: Dict[str, Dict[str, Any]] = {}
+        self._mem_users: Dict[str, Dict[str, Any]] = {}
+        self._init_memory_auth_defaults()
 
         if not force_enable and (
             "pytest" in sys.modules or os.getenv("DISABLE_DB_PERSISTENCE", "").strip() == "1"
@@ -179,10 +241,225 @@ class DatabaseStore:
             metadata.create_all(self.engine)
             self.is_connected = True
             self.last_error = None
+            self.seed_auth_defaults()
         except Exception as exc:
             self.engine = None
             self.is_connected = False
             self.last_error = f"{type(exc).__name__}: {exc}"
+
+    def _init_memory_auth_defaults(self) -> None:
+        now = datetime.now(timezone.utc)
+        for item in DEFAULT_SECURITY_CODES:
+            self._mem_codes[item["code"]] = {
+                "code": item["code"],
+                "officer_title": item["officer_title"],
+                "district": item["district"],
+                "is_active": True,
+                "used_count": 0,
+                "last_used_by": None,
+                "last_used_at": None,
+                "created_at": now,
+            }
+        default_email = os.getenv("COMMANDER_EMAIL", "commander@gmail.com").strip().lower()
+        default_pass = os.getenv("COMMANDER_PASSWORD", "commander123")
+        default_name = os.getenv("COMMANDER_NAME", "Commander-01").strip() or "Commander-01"
+        salt, pw_hash = _hash_password(default_pass)
+        self._mem_users[default_email] = {
+            "email": default_email,
+            "name": default_name,
+            "role": "COMMANDER",
+            "password_salt": salt,
+            "password_hash": pw_hash,
+            "security_code": "AP108-EOC-903",
+            "is_active": True,
+            "created_at": now,
+        }
+
+    def seed_auth_defaults(self) -> None:
+        if not self.engine or not self.is_connected:
+            return
+        now = datetime.now(timezone.utc)
+        default_email = os.getenv("COMMANDER_EMAIL", "commander@gmail.com").strip().lower()
+        default_pass = os.getenv("COMMANDER_PASSWORD", "commander123")
+        default_name = os.getenv("COMMANDER_NAME", "Commander-01").strip() or "Commander-01"
+        try:
+            with self.engine.begin() as conn:
+                existing_codes = {
+                    row["code"]
+                    for row in conn.execute(select(security_codes_table.c.code)).mappings().all()
+                }
+                for item in DEFAULT_SECURITY_CODES:
+                    if item["code"] not in existing_codes:
+                        conn.execute(
+                            security_codes_table.insert().values(
+                                code=item["code"],
+                                officer_title=item["officer_title"],
+                                district=item["district"],
+                                is_active=True,
+                                used_count=0,
+                                last_used_by=None,
+                                last_used_at=None,
+                                created_at=now,
+                            )
+                        )
+                existing_user = conn.execute(
+                    select(commanders_table.c.email).where(commanders_table.c.email == default_email)
+                ).first()
+                if not existing_user:
+                    salt, pw_hash = _hash_password(default_pass)
+                    conn.execute(
+                        commanders_table.insert().values(
+                            email=default_email,
+                            name=default_name,
+                            role="COMMANDER",
+                            password_salt=salt,
+                            password_hash=pw_hash,
+                            security_code="AP108-EOC-903",
+                            is_active=True,
+                            created_at=now,
+                        )
+                    )
+        except Exception as exc:
+            self.last_error = f"{type(exc).__name__}: {exc}"
+
+    def list_security_codes(self) -> List[Dict[str, Any]]:
+        if self.engine and self.is_connected:
+            try:
+                with self.engine.connect() as conn:
+                    rows = conn.execute(
+                        select(security_codes_table).order_by(security_codes_table.c.code.asc())
+                    ).mappings().all()
+                    return [dict(r) for r in rows]
+            except Exception as exc:
+                self.last_error = f"{type(exc).__name__}: {exc}"
+        return sorted(self._mem_codes.values(), key=lambda r: r["code"])
+
+    def verify_commander_login(self, email: str, password: str) -> Optional[Dict[str, str]]:
+        norm_email = (email or "").strip().lower()
+        if not norm_email or not password:
+            return None
+        if self.engine and self.is_connected:
+            try:
+                with self.engine.connect() as conn:
+                    row = conn.execute(
+                        select(commanders_table).where(commanders_table.c.email == norm_email)
+                    ).mappings().first()
+                if not row or not row["is_active"]:
+                    return None
+                if _verify_password(password, row["password_salt"], row["password_hash"]):
+                    return {
+                        "email": row["email"],
+                        "name": row["name"],
+                        "role": row["role"],
+                    }
+                return None
+            except Exception as exc:
+                self.last_error = f"{type(exc).__name__}: {exc}"
+                return None
+
+        mem = self._mem_users.get(norm_email)
+        if not mem or not mem.get("is_active", True):
+            return None
+        if _verify_password(password, mem["password_salt"], mem["password_hash"]):
+            return {"email": mem["email"], "name": mem["name"], "role": mem["role"]}
+        return None
+
+    def register_commander(
+        self,
+        *,
+        name: str,
+        email: str,
+        password: str,
+        security_code: str,
+    ) -> Tuple[Optional[Dict[str, str]], Optional[str], int]:
+        """Validate official security code in DB and create a new commander account."""
+        clean_name = (name or "").strip()
+        norm_email = (email or "").strip().lower()
+        norm_code = (security_code or "").strip().upper()
+
+        if len(clean_name) < 2:
+            return None, "Enter your full official name (at least 2 characters).", 400
+        if "@" not in norm_email or "." not in norm_email.split("@")[-1]:
+            return None, "Enter a valid official email address.", 400
+        if len(password or "") < 6:
+            return None, "Password must be at least 6 characters long.", 400
+        if not norm_code:
+            return None, "Official security code is required to register.", 403
+
+        now = datetime.now(timezone.utc)
+        if self.engine and self.is_connected:
+            try:
+                with self.engine.begin() as conn:
+                    code_row = conn.execute(
+                        select(security_codes_table).where(security_codes_table.c.code == norm_code)
+                    ).mappings().first()
+                    if not code_row or not code_row["is_active"]:
+                        return None, "Invalid or unauthorized official security code.", 403
+
+                    existing = conn.execute(
+                        select(commanders_table.c.email).where(commanders_table.c.email == norm_email)
+                    ).first()
+                    if existing:
+                        return None, "An account with this email already exists.", 409
+
+                    salt, pw_hash = _hash_password(password)
+                    conn.execute(
+                        commanders_table.insert().values(
+                            email=norm_email,
+                            name=clean_name,
+                            role="COMMANDER",
+                            password_salt=salt,
+                            password_hash=pw_hash,
+                            security_code=norm_code,
+                            is_active=True,
+                            created_at=now,
+                        )
+                    )
+                    conn.execute(
+                        update(security_codes_table)
+                        .where(security_codes_table.c.code == norm_code)
+                        .values(
+                            used_count=int(code_row["used_count"] or 0) + 1,
+                            last_used_by=norm_email,
+                            last_used_at=now,
+                        )
+                    )
+                return {
+                    "email": norm_email,
+                    "name": clean_name,
+                    "role": "COMMANDER",
+                    "officer_title": code_row["officer_title"],
+                }, None, 200
+            except Exception as exc:
+                self.last_error = f"{type(exc).__name__}: {exc}"
+                return None, f"Database registration error: {exc}", 500
+
+        # In-memory fallback (used only when DB persistence is disabled in tests)
+        mem_code = self._mem_codes.get(norm_code)
+        if not mem_code or not mem_code.get("is_active", True):
+            return None, "Invalid or unauthorized official security code.", 403
+        if norm_email in self._mem_users:
+            return None, "An account with this email already exists.", 409
+        salt, pw_hash = _hash_password(password)
+        self._mem_users[norm_email] = {
+            "email": norm_email,
+            "name": clean_name,
+            "role": "COMMANDER",
+            "password_salt": salt,
+            "password_hash": pw_hash,
+            "security_code": norm_code,
+            "is_active": True,
+            "created_at": now,
+        }
+        mem_code["used_count"] = int(mem_code.get("used_count", 0)) + 1
+        mem_code["last_used_by"] = norm_email
+        mem_code["last_used_at"] = now
+        return {
+            "email": norm_email,
+            "name": clean_name,
+            "role": "COMMANDER",
+            "officer_title": mem_code["officer_title"],
+        }, None, 200
 
     def load_state(self) -> Optional[Dict[str, Any]]:
         if not self.engine or not self.is_connected:

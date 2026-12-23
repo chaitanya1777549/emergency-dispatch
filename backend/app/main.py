@@ -22,6 +22,7 @@ from .auth import (
     create_access_token,
     decode_access_token,
     optional_commander,
+    register_commander_account,
     require_commander,
     require_commander_or_query,
     verify_commander_credentials,
@@ -316,6 +317,13 @@ class LoginRequest(BaseModel):
     password: str
 
 
+class RegisterRequest(BaseModel):
+    name: str
+    email: str
+    password: str
+    security_code: str
+
+
 class RawSignalRequest(BaseModel):
     raw_text: str
     lat: Optional[float] = None
@@ -379,6 +387,25 @@ def login_commander(req: LoginRequest) -> Dict[str, Any]:
     user = verify_commander_credentials(req.email, req.password)
     if not user:
         raise HTTPException(status_code=401, detail="Invalid commander email or password")
+    token = create_access_token(user)
+    return {
+        "access_token": token,
+        "token_type": "bearer",
+        "expires_in": 86400,
+        "user": user,
+    }
+
+
+@app.post("/api/auth/register")
+def register_commander(req: RegisterRequest) -> Dict[str, Any]:
+    user, err_msg, code_status = register_commander_account(
+        name=req.name,
+        email=req.email,
+        password=req.password,
+        security_code=req.security_code,
+    )
+    if not user:
+        raise HTTPException(status_code=code_status, detail=err_msg or "Registration failed")
     token = create_access_token(user)
     return {
         "access_token": token,

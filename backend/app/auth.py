@@ -6,14 +6,14 @@ import hmac
 import json
 import os
 import time
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Optional, Tuple
 
 from fastapi import HTTPException, Request, status
 
+from .db import db_store
+
 APP_NAME = "Rakshak-108"
 
-_DEFAULT_EMAIL = "commander@gmail.com"
-_DEFAULT_PASS = "commander123"
 _TOKEN_TTL_SECONDS = 60 * 60 * 24  # 24 hours
 
 
@@ -34,27 +34,25 @@ def _get_auth_secret() -> bytes:
     return hashlib.sha256(f"rakshak108::{seed}".encode("utf-8")).digest()
 
 
-def _commander_config() -> Dict[str, Any]:
-    email = os.getenv("COMMANDER_EMAIL", _DEFAULT_EMAIL).strip().lower()
-    password = os.getenv("COMMANDER_PASSWORD", _DEFAULT_PASS)
-    name = os.getenv("COMMANDER_NAME", "Commander-01").strip() or "Commander-01"
-    salt = hashlib.sha256(f"rakshak-salt::{email}".encode("utf-8")).digest()
-    pw_hash = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, 100_000)
-    return {"email": email, "name": name, "salt": salt, "pw_hash": pw_hash}
-
-
 def verify_commander_credentials(email: str, password: str) -> Optional[Dict[str, str]]:
-    """Verify commander email & password using PBKDF2 + constant-time comparison."""
-    cfg = _commander_config()
-    norm_email = (email or "").strip().lower()
-    candidate_hash = hashlib.pbkdf2_hmac(
-        "sha256", (password or "").encode("utf-8"), cfg["salt"], 100_000
+    """Verify commander email & password against database store (PBKDF2 + constant-time)."""
+    return db_store.verify_commander_login(email, password)
+
+
+def register_commander_account(
+    *,
+    name: str,
+    email: str,
+    password: str,
+    security_code: str,
+) -> Tuple[Optional[Dict[str, str]], Optional[str], int]:
+    """Create a database-backed commander account after verifying a pre-seeded security code."""
+    return db_store.register_commander(
+        name=name,
+        email=email,
+        password=password,
+        security_code=security_code,
     )
-    email_ok = hmac.compare_digest(norm_email.encode("utf-8"), cfg["email"].encode("utf-8"))
-    pw_ok = hmac.compare_digest(candidate_hash, cfg["pw_hash"])
-    if not (email_ok and pw_ok):
-        return None
-    return {"email": cfg["email"], "name": cfg["name"], "role": "COMMANDER"}
 
 
 def create_access_token(user: Dict[str, str]) -> str:
