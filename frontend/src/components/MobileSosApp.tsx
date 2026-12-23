@@ -12,12 +12,12 @@ import {
   Upload,
 } from 'lucide-react';
 import { api } from '../api/client';
-import { AppStateResponse } from '../types';
+import { AppStateResponse, SosTrackResponse } from '../types';
 
 interface Props {
-  state: AppStateResponse;
-  wsConnected: boolean;
-  onStateSynced: (next: AppStateResponse) => void;
+  state?: AppStateResponse | null;
+  wsConnected?: boolean;
+  onStateSynced?: (next: AppStateResponse) => void;
   onOpenCommand?: () => void;
 }
 
@@ -50,6 +50,8 @@ export const MobileSosApp: React.FC<Props> = ({
   const [sending, setSending] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [trackedIncidentId, setTrackedIncidentId] = useState<string | null>(null);
+  const [tracking, setTracking] = useState<SosTrackResponse | null>(null);
+  const [backendReady, setBackendReady] = useState<boolean>(Boolean(wsConnected));
   const [receiptTranscript, setReceiptTranscript] = useState<string | null>(null);
   const [elapsedMs, setElapsedMs] = useState<number | null>(null);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
@@ -58,6 +60,33 @@ export const MobileSosApp: React.FC<Props> = ({
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<BlobPart[]>([]);
   const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    api
+      .getHealth()
+      .then(() => setBackendReady(true))
+      .catch(() => setBackendReady(false));
+  }, []);
+
+  useEffect(() => {
+    if (!trackedIncidentId) return;
+    let active = true;
+    const poll = () => {
+      api
+        .trackSos(trackedIncidentId)
+        .then((res) => {
+          if (active) setTracking(res);
+        })
+        .catch(() => {
+          // ignore transient drops
+        });
+    };
+    const id = window.setInterval(poll, 3000);
+    return () => {
+      active = false;
+      window.clearInterval(id);
+    };
+  }, [trackedIncidentId]);
 
   useEffect(() => {
     setIsStandalone(window.matchMedia('(display-mode: standalone)').matches);
@@ -155,10 +184,16 @@ export const MobileSosApp: React.FC<Props> = ({
         sourceChannel: 'MOBILE_SOS',
       });
       setElapsedMs(Math.round(performance.now() - t0));
-      onStateSynced(next);
+      setBackendReady(true);
+      if (next && Array.isArray(next.incidents)) {
+        onStateSynced?.(next);
+      }
       if (next.intake_receipt) {
         setTrackedIncidentId(next.intake_receipt.incident_id);
         setReceiptTranscript(next.intake_receipt.transcript);
+      }
+      if (next.tracking) {
+        setTracking(next.tracking);
       }
       setRecordedFile(null);
       if (previewUrl) {
@@ -179,15 +214,29 @@ export const MobileSosApp: React.FC<Props> = ({
     }
   };
 
-  const trackedIncident = trackedIncidentId
-    ? state.incidents.find((i) => i.id === trackedIncidentId) || null
-    : null;
-  const activeDispatches = (state.active_missions || []).filter(
-    (m) => m.incident_id === trackedIncidentId
-  );
-  const pendingAllocations = state.plan.allocations.filter(
-    (a) => a.incident_id === trackedIncidentId
-  );
+  const trackedIncident =
+    trackedIncidentId && state
+      ? state.incidents.find((i) => i.id === trackedIncidentId) || null
+      : null;
+  const activeDispatches =
+    state && trackedIncidentId
+      ? (state.active_missions || []).filter((m) => m.incident_id === trackedIncidentId)
+      : tracking?.stage === 'DISPATCHED'
+      ? tracking.assigned_units
+      : [];
+  const pendingAllocations =
+    state && trackedIncidentId
+      ? state.plan.allocations.filter((a) => a.incident_id === trackedIncidentId)
+      : tracking?.stage === 'AWAITING_COMMANDER'
+      ? tracking.assigned_units
+      : [];
+  const displayTitle = trackedIncident?.title || tracking?.title || '';
+  const displayZone = trackedIncident
+    ? `${trackedIncident.zone} (${trackedIncident.district})`
+    : tracking?.zone || '';
+  const displayVuln = trackedIncident?.vulnerable_reason || tracking?.vulnerable_reason || null;
+  const displayStatus = trackedIncident?.status || tracking?.status || '';
+  const isConnected = Boolean(wsConnected || backendReady);
 
   const fmtTime = (sec: number) =>
     `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
@@ -202,7 +251,7 @@ export const MobileSosApp: React.FC<Props> = ({
               <Shield className="h-4 w-4 text-[#E6C9A8]" />
             </div>
             <div>
-              <div className="text-sm font-bold">AP-108 Voice SOS</div>
+              <div className="text-sm font-bold">Rakshak-108 SOS</div>
               <div className="text-[11px] text-[#D5BEA4]">
                 Visakhapatnam &amp; Vizianagaram
               </div>
@@ -212,10 +261,10 @@ export const MobileSosApp: React.FC<Props> = ({
             <span className="flex items-center gap-1 rounded-full border border-[#7A4B36] bg-[#362017] px-2.5 py-0.5 text-[10px] font-bold">
               <span
                 className={`h-1.5 w-1.5 rounded-full ${
-                  wsConnected ? 'animate-pulse bg-[#FFFDF9]' : 'bg-[#C89B6E]'
+                  isConnected ? 'animate-pulse bg-[#FFFDF9]' : 'bg-[#C89B6E]'
                 }`}
               />
-              {wsConnected ? 'LIVE' : 'SYNC'}
+              {wsConnected ? 'LIVE' : isConnected ? 'ONLINE' : 'SYNC'}
             </span>
             {onOpenCommand && !isStandalone && (
               <button
@@ -240,7 +289,7 @@ export const MobileSosApp: React.FC<Props> = ({
             className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#8B4D2B] bg-[#FAF3E8] px-4 py-2.5 text-xs font-bold text-[#362017] shadow-sm hover:bg-[#EFE3D3]"
           >
             <Download className="h-4 w-4 text-[#5C3422]" />
-            Install AP-108 SOS App to Phone Home Screen
+            Install Rakshak-108 SOS App to Phone Home Screen
           </button>
         )}
 
@@ -351,12 +400,12 @@ export const MobileSosApp: React.FC<Props> = ({
         )}
 
         {/* Live Processing & Dispatch Status Receipt */}
-        {trackedIncident && (
+        {(trackedIncident || tracking) && (
           <div className="rounded-2xl border-2 border-[#8B4D2B] bg-[#FFFDF9] p-4 shadow-sm">
             <div className="flex items-center justify-between gap-2">
               <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#5C3422]">
                 <CheckCircle2 className="h-4 w-4 text-[#362017]" />
-                Alert Received by 108 Command
+                Alert Received by Rakshak-108 Command
               </span>
               {elapsedMs !== null && (
                 <span className="flex items-center gap-1 text-[11px] font-semibold text-[#7A4B36]">
@@ -375,13 +424,11 @@ export const MobileSosApp: React.FC<Props> = ({
             )}
 
             <div className="mt-3 text-xs text-[#4E2E20]">
-              <div className="font-bold text-[#2B1810]">{trackedIncident.title}</div>
-              <div className="mt-0.5 text-[#5D4037]">
-                Zone: {trackedIncident.zone} ({trackedIncident.district})
-              </div>
-              {trackedIncident.vulnerable_reason && (
+              <div className="font-bold text-[#2B1810]">{displayTitle}</div>
+              <div className="mt-0.5 text-[#5D4037]">Zone: {displayZone}</div>
+              {displayVuln && (
                 <div className="mt-1 text-[11px] font-medium text-[#6D3B1E]">
-                  Auto-flagged sensitive zone: {trackedIncident.vulnerable_reason}
+                  Auto-flagged sensitive zone: {displayVuln}
                 </div>
               )}
             </div>
@@ -409,7 +456,7 @@ export const MobileSosApp: React.FC<Props> = ({
                 </div>
               ) : (
                 <div className="font-semibold text-[#4E2E20]">
-                  Processing dispatch status ({trackedIncident.status})...
+                  Processing dispatch status ({displayStatus})...
                 </div>
               )}
             </div>

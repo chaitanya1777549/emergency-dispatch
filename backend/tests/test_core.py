@@ -16,6 +16,16 @@ from app.urgency import rank_incidents
 client = TestClient(app)
 
 
+def _auth_headers() -> dict[str, str]:
+    resp = client.post(
+        "/api/auth/login",
+        json={"email": "commander@gmail.com", "password": "commander123"},
+    )
+    assert resp.status_code == 200
+    token = resp.json()["access_token"]
+    return {"Authorization": f"Bearer {token}"}
+
+
 def _make_dummy_wav() -> bytes:
     buf = io.BytesIO()
     with wave.open(buf, "wb") as wf:
@@ -73,12 +83,14 @@ def test_req01_hybrid_bm25_and_semantic_fusion_across_ap_places() -> None:
 
 
 def test_req02_and_req08_urgency_weights_and_rank_shifts() -> None:
+    hdrs = _auth_headers()
     state.load("vizag_vzm_surge")
-    base_res = client.get("/api/state").json()
+    base_res = client.get("/api/state", headers=hdrs).json()
     assert len(base_res["weight_docs"]) == 5
 
     resp = client.put(
         "/api/weights",
+        headers=hdrs,
         json={
             "severity": 0.05,
             "life_safety": 0.05,
@@ -117,10 +129,12 @@ def test_req03_constraints_availability_capacity_and_range() -> None:
 
 
 def test_req04_req06_req07_langgraph_recalc_diff_and_human_gate() -> None:
+    hdrs = _auth_headers()
     state.load("dakamarri_coverage_paradox")
 
     add_resp = client.post(
         "/api/incidents",
+        headers=hdrs,
         json={
             "title": "Cardiac Arrest @ MVP Colony Double Road",
             "incident_type": "Cardiac Arrest / 108-ALS Critical",
@@ -141,6 +155,7 @@ def test_req04_req06_req07_langgraph_recalc_diff_and_human_gate() -> None:
     als_alloc = next(a for a in d1["plan"]["allocations"] if a["unit_type"] == "108-ALS")
     dis_resp = client.patch(
         f"/api/resources/{als_alloc['unit_id']}",
+        headers=hdrs,
         json={"status": "UNAVAILABLE", "reason": "Tyre blowout on NH-16"},
     )
     assert dis_resp.status_code == 200
@@ -154,6 +169,7 @@ def test_req04_req06_req07_langgraph_recalc_diff_and_human_gate() -> None:
     assert target_alloc["approval_status"] == "PENDING_HUMAN"
     dec_resp = client.post(
         f"/api/allocations/{target_alloc['allocation_id']}/decision",
+        headers=hdrs,
         json={"decision": "APPROVE", "dispatcher_name": "VSP-Commander", "note": "Dispatched on 108 VHF"},
     )
     assert dec_resp.status_code == 200
@@ -165,7 +181,7 @@ def test_req04_req06_req07_langgraph_recalc_diff_and_human_gate() -> None:
     assert disp_unit["status"] == "DISPATCHED"
     assert any(m["allocation_id"] == target_alloc["allocation_id"] for m in d3["active_missions"])
 
-    res_resp = client.patch(f"/api/incidents/{target_alloc['incident_id']}/resolve")
+    res_resp = client.patch(f"/api/incidents/{target_alloc['incident_id']}/resolve", headers=hdrs)
     assert res_resp.status_code == 200
     d4 = res_resp.json()
     freed_unit = next(u for u in d4["resources"] if u["id"] == target_alloc["unit_id"])
@@ -173,10 +189,12 @@ def test_req04_req06_req07_langgraph_recalc_diff_and_human_gate() -> None:
 
 
 def test_cross_batch_dedup_and_single_incident_batch_approval() -> None:
+    hdrs = _auth_headers()
     state.load("live_standby_empty")
     # Send 2 separate sequential messages about the exact same problem at Raghu Engineering College
     r1 = client.post(
         "/api/incidents",
+        headers=hdrs,
         json={
             "title": "Cardiac arrest at Raghu Engineering College gate",
             "incident_type": "Cardiac Arrest / 108-ALS Critical",
@@ -190,6 +208,7 @@ def test_cross_batch_dedup_and_single_incident_batch_approval() -> None:
 
     r2 = client.post(
         "/api/incidents",
+        headers=hdrs,
         json={
             "title": "Person collapsed unconscious at Raghu College Dakamarri",
             "incident_type": "Cardiac Arrest / 108-ALS Critical",
@@ -208,6 +227,7 @@ def test_cross_batch_dedup_and_single_incident_batch_approval() -> None:
     # Now test multi-unit incident batch approval (1 click approves ALL units at once)
     r3 = client.post(
         "/api/incidents",
+        headers=hdrs,
         json={
             "title": "Warehouse structure fire at NAD Junction",
             "incident_type": "Structure / Industrial Fire",
@@ -223,6 +243,7 @@ def test_cross_batch_dedup_and_single_incident_batch_approval() -> None:
 
     batch_resp = client.post(
         f"/api/incidents/{fire_inc['id']}/decision",
+        headers=hdrs,
         json={"decision": "APPROVE", "dispatcher_name": "Commander-01", "note": "Approve all at once"},
     )
     assert batch_resp.status_code == 200
@@ -233,10 +254,12 @@ def test_cross_batch_dedup_and_single_incident_batch_approval() -> None:
 
 
 def test_audio_drop_endpoint() -> None:
+    hdrs = _auth_headers()
     state.load("vizag_vzm_surge")
     wav_bytes = _make_dummy_wav()
     resp = client.post(
         "/api/intake/audio",
+        headers=hdrs,
         files=[("files", ("madhurawada_crash_call1.wav", wav_bytes, "audio/wav"))],
     )
     assert resp.status_code == 200
@@ -286,9 +309,11 @@ def test_database_store_round_trip_persistence(tmp_path) -> None:
 
 
 def test_dispatched_incident_does_not_swallow_new_intake_calls() -> None:
+    hdrs = _auth_headers()
     state.load("live_standby_empty")
     r1 = client.post(
         "/api/incidents",
+        headers=hdrs,
         json={
             "title": "Multi-vehicle collision on NH-16 near Madhurawada Cricket Stadium",
             "incident_type": "Multi-vehicle collision on NH-16 near Madhurawada Cricket Stadium",
@@ -301,6 +326,7 @@ def test_dispatched_incident_does_not_swallow_new_intake_calls() -> None:
     inc1_id = r1.json()["incidents"][0]["id"]
     app_res = client.post(
         f"/api/incidents/{inc1_id}/decision",
+        headers=hdrs,
         json={"decision": "APPROVE", "dispatcher_name": "Commander-01", "note": "Dispatch"},
     )
     assert app_res.status_code == 200
@@ -308,6 +334,7 @@ def test_dispatched_incident_does_not_swallow_new_intake_calls() -> None:
     # Subsequent calls at Madhurawada after prior incident is DISPATCHED must create a new OPEN incident
     r2 = client.post(
         "/api/incidents",
+        headers=hdrs,
         json={
             "title": "Car overturned near PM Palem Madhurawada on National Highway 16, ambulance needed",
             "incident_type": "Car overturned near PM Palem Madhurawada on National Highway 16",
@@ -339,8 +366,19 @@ def test_zero_form_mobile_sos_and_fire_accident_classification() -> None:
     )
     assert resp.status_code == 200
     data = resp.json()
-    assert data["intake_receipt"]["incident_id"] is not None
-    inc = data["incidents"][0]
+    # Unauthenticated citizen SOS gets scoped receipt & tracking, never full incidents dump
+    assert "incidents" not in data
+    inc_id = data["intake_receipt"]["incident_id"]
+    assert inc_id is not None
+    assert data["tracking"]["stage"] in ("AWAITING_COMMANDER", "DISPATCHED", "QUEUED")
+
+    track_resp = client.get(f"/api/sos/track/{inc_id}")
+    assert track_resp.status_code == 200
+    assert track_resp.json()["vulnerable_reason"] is not None
+
+    hdrs = _auth_headers()
+    admin_state = client.get("/api/state", headers=hdrs).json()
+    inc = next(i for i in admin_state["incidents"] if i["id"] == inc_id)
     assert inc["vulnerable_site"] is True
     assert inc["vulnerable_reason"] is not None
 
@@ -352,3 +390,18 @@ def test_zero_form_mobile_sos_and_fire_accident_classification() -> None:
     )
     assert audio_resp.status_code == 200
     assert audio_resp.json()["intake_receipt"]["report_id"] is not None
+
+
+def test_commander_auth_layer_blocks_unauthenticated_dashboard() -> None:
+    assert client.get("/api/state").status_code == 401
+    assert client.get("/api/scenarios").status_code == 401
+    assert client.post("/api/incidents", json={"title": "Test", "incident_type": "Other", "address": "KGH"}).status_code == 401
+
+    bad = client.post("/api/auth/login", json={"email": "commander@gmail.com", "password": "wrong"})
+    assert bad.status_code == 401
+
+    ok = client.post("/api/auth/login", json={"email": "commander@gmail.com", "password": "commander123"})
+    assert ok.status_code == 200
+    body = ok.json()
+    assert body["user"]["email"] == "commander@gmail.com"
+    assert client.get("/api/auth/me", headers={"Authorization": f"Bearer {body['access_token']}"}).status_code == 200

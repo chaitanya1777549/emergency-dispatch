@@ -1,6 +1,49 @@
-import { AppStateResponse, ScenarioMeta, UnitStatus, UrgencyWeights } from '../types';
+import {
+  AppStateResponse,
+  AuthResponse,
+  CommanderUser,
+  ScenarioMeta,
+  SosTrackResponse,
+  UnitStatus,
+  UrgencyWeights,
+} from '../types';
 
 const BACKEND_STORAGE_KEY = 'ap108_backend_url';
+const AUTH_TOKEN_KEY = 'rakshak108_auth_token';
+const AUTH_USER_KEY = 'rakshak108_auth_user';
+
+let onUnauthorizedCallback: (() => void) | null = null;
+
+export function registerUnauthorizedHandler(cb: () => void): void {
+  onUnauthorizedCallback = cb;
+}
+
+export function getAuthToken(): string {
+  if (typeof window === 'undefined') return '';
+  return window.localStorage.getItem(AUTH_TOKEN_KEY) || '';
+}
+
+export function getAuthUser(): CommanderUser | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(AUTH_USER_KEY);
+    return raw ? (JSON.parse(raw) as CommanderUser) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function setAuthSession(token: string, user: CommanderUser): void {
+  if (typeof window === 'undefined') return;
+  window.localStorage.setItem(AUTH_TOKEN_KEY, token);
+  window.localStorage.setItem(AUTH_USER_KEY, JSON.stringify(user));
+}
+
+export function clearAuthSession(): void {
+  if (typeof window === 'undefined') return;
+  window.localStorage.removeItem(AUTH_TOKEN_KEY);
+  window.localStorage.removeItem(AUTH_USER_KEY);
+}
 
 export function getApiOrigin(): string {
   const fromStorage =
@@ -21,37 +64,81 @@ export function setApiOrigin(url: string): void {
 
 export function getWsUrl(): string {
   const origin = getApiOrigin();
+  const token = getAuthToken();
+  const qs = token ? `?token=${encodeURIComponent(token)}` : '';
   if (origin) {
     const wsProto = origin.startsWith('https://') ? 'wss://' : 'ws://';
-    return `${origin.replace(/^https?:\/\//, wsProto)}/ws/live`;
+    return `${origin.replace(/^https?:\/\//, wsProto)}/ws/live${qs}`;
   }
   const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-  return `${proto}//${window.location.host}/ws/live`;
+  return `${proto}//${window.location.host}/ws/live${qs}`;
 }
 
 export function resolveApiUrl(path: string): string {
   if (!path) return path;
-  if (path.startsWith('http://') || path.startsWith('https://')) return path;
-  return `${getApiOrigin()}${path}`;
+  let full = path.startsWith('http://') || path.startsWith('https://') ? path : `${getApiOrigin()}${path}`;
+  if (full.includes('/api/audio/')) {
+    const token = getAuthToken();
+    if (token && !full.includes('token=')) {
+      const sep = full.includes('?') ? '&' : '?';
+      full = `${full}${sep}token=${encodeURIComponent(token)}`;
+    }
+  }
+  return full;
 }
 
 function apiUrl(subpath: string): string {
   return `${getApiOrigin()}/api${subpath}`;
 }
 
-async function jsonFetch<T>(url: string, init?: RequestInit): Promise<T> {
+function authHeaders(extra?: Record<string, string>): Record<string, string> {
+  const token = getAuthToken();
+  return {
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...extra,
+  };
+}
+
+async function parseErrorDetail(res: Response): Promise<string> {
+  const text = await res.text();
+  if (!text) return `HTTP ${res.status}`;
+  try {
+    const parsed = JSON.parse(text) as { detail?: string };
+    return parsed.detail || text;
+  } catch {
+    return text;
+  }
+}
+
+async function jsonFetch<T>(url: string, init?: RequestInit, skipUnauthorizedHook = false): Promise<T> {
   const res = await fetch(url, {
-    headers: { 'Content-Type': 'application/json' },
     ...init,
+    headers: {
+      'Content-Type': 'application/json',
+      ...authHeaders(init?.headers as Record<string, string> | undefined),
+    },
   });
+  if (res.status === 401 && !skipUnauthorizedHook) {
+    clearAuthSession();
+    onUnauthorizedCallback?.();
+  }
   if (!res.ok) {
-    const text = await res.text();
-    throw new Error(text || `HTTP ${res.status}`);
+    throw new Error(await parseErrorDetail(res));
   }
   return res.json();
 }
 
 export const api = {
+  login: (email: string, password: string) =>
+    jsonFetch<AuthResponse>(
+      apiUrl('/auth/login'),
+      { method: 'POST', body: JSON.stringify({ email, password }) },
+      true
+    ),
+  getMe: () => jsonFetch<CommanderUser>(apiUrl('/auth/me')),
+  getHealth: () => jsonFetch<{ status: string; app_name?: string }>(apiUrl('/health'), undefined, true),
+  trackSos: (incidentId: string) =>
+    jsonFetch<SosTrackResponse>(apiUrl(`/sos/track/${encodeURIComponent(incidentId)}`), undefined, true),
   getNetworkInfo: () => jsonFetch<{ lan_ip: string }>(apiUrl('/network/info')),
   getScenarios: () => jsonFetch<ScenarioMeta[]>(apiUrl('/scenarios')),
   getState: () => jsonFetch<AppStateResponse>(apiUrl('/state')),
@@ -117,8 +204,12 @@ export const api = {
     if (opts?.callerLon !== undefined) fd.append('caller_lon', String(opts.callerLon));
     if (opts?.deviceId) fd.append('device_id', opts.deviceId);
     fd.append('source_channel', opts?.sourceChannel || 'AUDIO_WHISPER');
-    const res = await fetch(apiUrl('/intake/audio'), { method: 'POST', body: fd });
-    if (!res.ok) throw new Error(await res.text());
+    const res = await fetch(apiUrl('/intake/audio'), {
+      method: 'POST',
+      headers: authHeaders(),
+      body: fd,
+    });
+    if (!res.ok) throw new Error(await parseErrorDetail(res));
     return res.json();
   },
   sendRawSignal: (payload: {
@@ -135,8 +226,16 @@ export const api = {
   uploadDataset: async (file: File): Promise<AppStateResponse> => {
     const fd = new FormData();
     fd.append('file', file);
-    const res = await fetch(apiUrl('/intake/upload'), { method: 'POST', body: fd });
-    if (!res.ok) throw new Error(await res.text());
+    const res = await fetch(apiUrl('/intake/upload'), {
+      method: 'POST',
+      headers: authHeaders(),
+      body: fd,
+    });
+    if (res.status === 401) {
+      clearAuthSession();
+      onUnauthorizedCallback?.();
+    }
+    if (!res.ok) throw new Error(await parseErrorDetail(res));
     return res.json();
   },
   splitFusedReport: (incidentId: string, reportId: string) =>

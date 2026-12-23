@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile, WebSocket, WebSocketDisconnect
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse
@@ -17,6 +17,15 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from .ap_geocoder import assign_ap_zone, gazetteer
+from .auth import (
+    APP_NAME,
+    create_access_token,
+    decode_access_token,
+    optional_commander,
+    require_commander,
+    require_commander_or_query,
+    verify_commander_credentials,
+)
 from .data_loader import get_ap_scenario_catalog, load_ap_scenario, parse_uploaded_csv_or_json
 from .db import db_store
 from .langgraph_workflow import lg_engine
@@ -40,8 +49,8 @@ AUDIO_UPLOAD_DIR = Path(__file__).resolve().parent.parent / "data" / "audio_uplo
 AUDIO_UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 app = FastAPI(
-    title="AP-108/101 Emergency Intelligence & Constraint-Based Dispatch (Visakhapatnam & Vizianagaram)",
-    version="2.0.0",
+    title="Rakshak-108 — AP Emergency Intelligence & Constraint-Based Dispatch (Visakhapatnam & Vizianagaram)",
+    version="2.1.0",
 )
 
 app.add_middleware(GZipMiddleware, minimum_size=800)
@@ -302,6 +311,11 @@ class ModeRequest(BaseModel):
     solver_mode: Literal["CPSAT", "GREEDY"]
 
 
+class LoginRequest(BaseModel):
+    email: str
+    password: str
+
+
 class RawSignalRequest(BaseModel):
     raw_text: str
     lat: Optional[float] = None
@@ -310,8 +324,93 @@ class RawSignalRequest(BaseModel):
     source_channel: Literal["AUDIO_WHISPER", "LIVE_MIC", "MOBILE_SOS", "TEXT_FORM"] = "MOBILE_SOS"
 
 
+def _build_sos_tracking_payload(incident_id: str) -> Optional[Dict[str, Any]]:
+    inc = next((i for i in state.incidents if i.id == incident_id), None)
+    if not inc:
+        return None
+    active = [m for m in state.active_missions if m.get("incident_id") == incident_id]
+    pending = [
+        a for a in (state.current_plan.allocations if state.current_plan else [])
+        if a.incident_id == incident_id
+    ]
+    if inc.status == "RESOLVED":
+        stage = "RESOLVED"
+    elif active or inc.status == "DISPATCHED":
+        stage = "DISPATCHED"
+    elif pending:
+        stage = "AWAITING_COMMANDER"
+    else:
+        stage = "QUEUED"
+
+    assigned_units = [
+        {
+            "unit_callsign": m.get("unit_callsign"),
+            "unit_type": m.get("unit_type"),
+            "station_name": m.get("station_name"),
+            "eta_min": m.get("eta_min"),
+            "approval_status": m.get("approval_status", "APPROVED"),
+        }
+        for m in active
+    ]
+    if not assigned_units:
+        assigned_units = [
+            {
+                "unit_callsign": a.unit_callsign,
+                "unit_type": a.unit_type,
+                "station_name": a.station_name,
+                "eta_min": a.eta_min,
+                "approval_status": a.approval_status,
+            }
+            for a in pending
+        ]
+    return {
+        "incident_id": inc.id,
+        "title": inc.title,
+        "zone": inc.zone,
+        "status": inc.status,
+        "vulnerable_reason": inc.vulnerable_reason,
+        "stage": stage,
+        "assigned_units": assigned_units,
+    }
+
+
+@app.post("/api/auth/login")
+def login_commander(req: LoginRequest) -> Dict[str, Any]:
+    user = verify_commander_credentials(req.email, req.password)
+    if not user:
+        raise HTTPException(status_code=401, detail="Invalid commander email or password")
+    token = create_access_token(user)
+    return {
+        "access_token": token,
+        "token_type": "bearer",
+        "expires_in": 86400,
+        "user": user,
+    }
+
+
+@app.get("/api/auth/me")
+def get_current_commander(user: Dict[str, Any] = Depends(require_commander)) -> Dict[str, Any]:
+    return {
+        "email": user.get("sub"),
+        "name": user.get("name"),
+        "role": user.get("role"),
+    }
+
+
+@app.get("/api/sos/track/{incident_id}")
+def track_citizen_sos(incident_id: str) -> Dict[str, Any]:
+    payload = _build_sos_tracking_payload(incident_id)
+    if not payload:
+        raise HTTPException(status_code=404, detail="SOS incident not found")
+    return payload
+
+
 @app.websocket("/ws/live")
 async def websocket_endpoint(ws: WebSocket) -> None:
+    token = ws.query_params.get("token", "").strip()
+    if not decode_access_token(token):
+        await ws.close(code=1008)
+        return
     await ws_manager.connect(ws)
     try:
         await ws.send_json({"type": "STATE_UPDATE", "data": state.to_response()})
@@ -325,6 +424,7 @@ async def websocket_endpoint(ws: WebSocket) -> None:
 def health() -> Dict:
     return {
         "status": "ok",
+        "app_name": APP_NAME,
         "region": "Visakhapatnam & Vizianagaram, Andhra Pradesh",
         "using_osm_graph": router.using_osm_graph,
         "osm_nodes": len(router.node_coords),
@@ -338,7 +438,7 @@ def health() -> Dict:
 
 
 @app.get("/api/places/search")
-def search_places(q: str = "") -> List[Dict]:
+def search_places(q: str = "", _user: Dict = Depends(require_commander)) -> List[Dict]:
     ql = q.strip().lower()
     if not ql:
         return gazetteer.places[:25]
@@ -346,7 +446,7 @@ def search_places(q: str = "") -> List[Dict]:
 
 
 @app.get("/api/network/info")
-def network_info() -> Dict:
+def network_info(_user: Dict = Depends(require_commander)) -> Dict:
     lan_ip = "127.0.0.1"
     try:
         s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -359,12 +459,12 @@ def network_info() -> Dict:
 
 
 @app.get("/api/scenarios")
-def list_scenarios() -> List[Dict]:
+def list_scenarios(_user: Dict = Depends(require_commander)) -> List[Dict]:
     return get_ap_scenario_catalog()
 
 
 @app.post("/api/scenarios/{scenario_id}/load")
-async def load_scenario_endpoint(scenario_id: str) -> Dict:
+async def load_scenario_endpoint(scenario_id: str, _user: Dict = Depends(require_commander)) -> Dict:
     valid = {s["id"] for s in get_ap_scenario_catalog()}
     if scenario_id not in valid:
         raise HTTPException(status_code=404, detail=f"Unknown scenario: {scenario_id}")
@@ -373,12 +473,12 @@ async def load_scenario_endpoint(scenario_id: str) -> Dict:
 
 
 @app.get("/api/state")
-def get_state() -> Dict:
+def get_state(_user: Dict = Depends(require_commander)) -> Dict:
     return state.to_response()
 
 
 @app.put("/api/weights")
-async def update_weights(weights: UrgencyWeights) -> Dict:
+async def update_weights(weights: UrgencyWeights, _user: Dict = Depends(require_commander)) -> Dict:
     prev_plan = state.current_plan
     prev_incidents = [i.model_copy(deep=True) for i in state.incidents]
     state.weights = weights
@@ -396,7 +496,7 @@ async def update_weights(weights: UrgencyWeights) -> Dict:
 
 
 @app.post("/api/plan/mode")
-async def switch_solver_mode(req: ModeRequest) -> Dict:
+async def switch_solver_mode(req: ModeRequest, _user: Dict = Depends(require_commander)) -> Dict:
     prev_plan = state.current_plan
     prev_incidents = [i.model_copy(deep=True) for i in state.incidents]
     state.solver_mode = req.solver_mode
@@ -414,7 +514,7 @@ async def switch_solver_mode(req: ModeRequest) -> Dict:
 
 
 @app.post("/api/incidents")
-async def add_incident(req: AddIncidentRequest) -> Dict:
+async def add_incident(req: AddIncidentRequest, _user: Dict = Depends(require_commander)) -> Dict:
     prev_plan = state.current_plan
     prev_incidents = [i.model_copy(deep=True) for i in state.incidents]
 
@@ -470,7 +570,7 @@ async def add_incident(req: AddIncidentRequest) -> Dict:
 
 
 @app.post("/api/reports/fuse")
-async def ingest_raw_reports(reports: List[RawCallerReport]) -> Dict:
+async def ingest_raw_reports(reports: List[RawCallerReport], _user: Dict = Depends(require_commander)) -> Dict:
     prev_plan = state.current_plan
     prev_incidents = [i.model_copy(deep=True) for i in state.incidents]
     state.recalculate(
@@ -492,7 +592,10 @@ async def ingest_raw_reports(reports: List[RawCallerReport]) -> Dict:
 
 
 @app.post("/api/intake/signal")
-async def ingest_raw_signal(req: RawSignalRequest) -> Dict:
+async def ingest_raw_signal(
+    req: RawSignalRequest,
+    commander: Optional[Dict[str, Any]] = Depends(optional_commander),
+) -> Dict:
     """Zero-form emergency signal ingestion (SMS / voice transcript / mobile SOS fallback)."""
     prev_plan = state.current_plan
     prev_incidents = [i.model_copy(deep=True) for i in state.incidents]
@@ -521,19 +624,29 @@ async def ingest_raw_signal(req: RawSignalRequest) -> Dict:
         )
     )
     payload = await _push_live_update()
-    # Attach matched incident info so Mobile SOS UI shows immediate confirmation
     matched = next(
         (i for i in state.incidents if any(fr.report_id == raw.report_id for fr in i.fused_reports)),
         None,
     )
-    payload["intake_receipt"] = {
+    receipt = {
         "report_id": raw.report_id,
         "transcript": raw.caller_text,
         "incident_id": matched.id if matched else None,
         "incident_title": matched.title if matched else None,
         "vulnerable_reason": matched.vulnerable_reason if matched else None,
     }
-    return payload
+    tracking = _build_sos_tracking_payload(matched.id) if matched else None
+    if commander:
+        payload["intake_receipt"] = receipt
+        if tracking:
+            payload["tracking"] = tracking
+        return payload
+    return {
+        "status": "received",
+        "app_name": APP_NAME,
+        "intake_receipt": receipt,
+        "tracking": tracking,
+    }
 
 
 @app.post("/api/intake/audio")
@@ -543,6 +656,7 @@ async def ingest_audio_recordings(
     caller_lon: Optional[float] = Form(None),
     device_id: Optional[str] = Form(None),
     source_channel: Literal["AUDIO_WHISPER", "LIVE_MIC", "MOBILE_SOS"] = Form("AUDIO_WHISPER"),
+    commander: Optional[Dict[str, Any]] = Depends(optional_commander),
 ) -> Dict:
     """Drop voice clips or Mobile SOS audio -> Groq Whisper -> Gemini+BM25 Fusion -> CP-SAT -> WebSocket."""
     prev_plan = state.current_plan
@@ -589,7 +703,6 @@ async def ingest_audio_recordings(
     )
     payload = await _push_live_update()
 
-    # Return direct receipt for Mobile SOS tracker
     matched_inc = None
     matched_rep = None
     for inc in state.incidents:
@@ -597,18 +710,32 @@ async def ingest_audio_recordings(
             if fr.report_id in report_ids:
                 matched_inc = inc
                 matched_rep = fr
-    payload["intake_receipt"] = {
+    receipt = {
         "report_id": report_ids[-1] if report_ids else None,
         "transcript": matched_rep.caller_text if matched_rep else "",
         "incident_id": matched_inc.id if matched_inc else None,
         "incident_title": matched_inc.title if matched_inc else None,
         "vulnerable_reason": matched_inc.vulnerable_reason if matched_inc else None,
     }
-    return payload
+    tracking = _build_sos_tracking_payload(matched_inc.id) if matched_inc else None
+    if commander:
+        payload["intake_receipt"] = receipt
+        if tracking:
+            payload["tracking"] = tracking
+        return payload
+    return {
+        "status": "received",
+        "app_name": APP_NAME,
+        "intake_receipt": receipt,
+        "tracking": tracking,
+    }
 
 
 @app.get("/api/audio/{filename}")
-def get_uploaded_audio(filename: str) -> FileResponse:
+def get_uploaded_audio(
+    filename: str,
+    _user: Dict = Depends(require_commander_or_query),
+) -> FileResponse:
     safe = Path(filename).name
     fpath = AUDIO_UPLOAD_DIR / safe
     if not fpath.exists():
@@ -617,7 +744,10 @@ def get_uploaded_audio(filename: str) -> FileResponse:
 
 
 @app.post("/api/intake/upload")
-async def upload_dataset(file: UploadFile = File(...)) -> Dict:
+async def upload_dataset(
+    file: UploadFile = File(...),
+    _user: Dict = Depends(require_commander),
+) -> Dict:
     """Upload custom CSV or JSON incidents/resources dataset (Req 01)."""
     prev_plan = state.current_plan
     prev_incidents = [i.model_copy(deep=True) for i in state.incidents]
@@ -641,7 +771,11 @@ async def upload_dataset(file: UploadFile = File(...)) -> Dict:
 
 
 @app.post("/api/incidents/{incident_id}/split/{report_id}")
-async def split_fused_report(incident_id: str, report_id: str) -> Dict:
+async def split_fused_report(
+    incident_id: str,
+    report_id: str,
+    _user: Dict = Depends(require_commander),
+) -> Dict:
     """Human safety control: split an accidentally merged call recording into its own separate incident."""
     prev_plan = state.current_plan
     prev_incidents = [i.model_copy(deep=True) for i in state.incidents]
@@ -688,7 +822,10 @@ async def split_fused_report(incident_id: str, report_id: str) -> Dict:
 
 
 @app.patch("/api/incidents/{incident_id}/resolve")
-async def resolve_incident(incident_id: str) -> Dict:
+async def resolve_incident(
+    incident_id: str,
+    _user: Dict = Depends(require_commander),
+) -> Dict:
     prev_plan = state.current_plan
     prev_incidents = [i.model_copy(deep=True) for i in state.incidents]
     target = next((i for i in state.incidents if i.id == incident_id), None)
@@ -723,7 +860,11 @@ async def resolve_incident(incident_id: str) -> Dict:
 
 
 @app.patch("/api/resources/{unit_id}")
-async def toggle_resource(unit_id: str, req: ToggleResourceRequest) -> Dict:
+async def toggle_resource(
+    unit_id: str,
+    req: ToggleResourceRequest,
+    _user: Dict = Depends(require_commander),
+) -> Dict:
     prev_plan = state.current_plan
     prev_incidents = [i.model_copy(deep=True) for i in state.incidents]
     unit = next((u for u in state.resources if u.id == unit_id), None)
@@ -766,7 +907,11 @@ async def toggle_resource(unit_id: str, req: ToggleResourceRequest) -> Dict:
 
 
 @app.post("/api/incidents/{incident_id}/decision")
-async def human_decision_for_incident(incident_id: str, req: HumanDecisionRequest) -> Dict:
+async def human_decision_for_incident(
+    incident_id: str,
+    req: HumanDecisionRequest,
+    _user: Dict = Depends(require_commander),
+) -> Dict:
     """Approve or Hold ALL pending allocated units for a single incident in one click."""
     if not state.current_plan:
         raise HTTPException(status_code=400, detail="No active plan")
@@ -825,7 +970,11 @@ async def human_decision_for_incident(incident_id: str, req: HumanDecisionReques
 
 
 @app.post("/api/allocations/{allocation_id}/decision")
-async def human_decision(allocation_id: str, req: HumanDecisionRequest) -> Dict:
+async def human_decision(
+    allocation_id: str,
+    req: HumanDecisionRequest,
+    _user: Dict = Depends(require_commander),
+) -> Dict:
     if not state.current_plan:
         raise HTTPException(status_code=400, detail="No active plan")
     alloc = next((a for a in state.current_plan.allocations if a.allocation_id == allocation_id), None)

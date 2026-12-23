@@ -208,6 +208,7 @@ export interface AppStateResponse {
     incident_title: string | null;
     vulnerable_reason?: string | null;
   };
+  tracking?: SosTrackResponse;
   greedy_comparison: {
     coverage_score: number;
     avg_eta_min: number;
@@ -216,6 +217,37 @@ export interface AppStateResponse {
     solve_time_ms: number;
   } | null;
   audit_log: AuditLogEntry[];
+}
+
+export interface CommanderUser {
+  email: string;
+  name: string;
+  role: string;
+}
+
+export interface AuthResponse {
+  access_token: string;
+  token_type: string;
+  expires_in: number;
+  user: CommanderUser;
+}
+
+export interface SosTrackUnit {
+  unit_callsign: string;
+  unit_type: string;
+  station_name?: string;
+  eta_min: number;
+  approval_status: string;
+}
+
+export interface SosTrackResponse {
+  incident_id: string;
+  title: string;
+  zone: string;
+  status: string;
+  vulnerable_reason?: string | null;
+  stage: 'RESOLVED' | 'DISPATCHED' | 'AWAITING_COMMANDER' | 'QUEUED';
+  assigned_units: SosTrackUnit[];
 }
 
 export interface ScenarioMeta {

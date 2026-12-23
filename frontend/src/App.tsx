@@ -1,13 +1,24 @@
 import React, { useEffect, useState } from 'react';
 import {
   ExternalLink,
+  LogOut,
   Map as MapIcon,
   RefreshCw,
   Shield,
   Sliders,
   Truck,
 } from 'lucide-react';
-import { api, getApiOrigin, getWsUrl, setApiOrigin } from './api/client';
+import {
+  api,
+  clearAuthSession,
+  getApiOrigin,
+  getAuthToken,
+  getAuthUser,
+  getWsUrl,
+  registerUnauthorizedHandler,
+  setApiOrigin,
+} from './api/client';
+import { CommanderLogin } from './components/CommanderLogin';
 import { DispatchApproval } from './components/DispatchApproval';
 import { FleetResearchView } from './components/FleetResearchView';
 import { IntakePortal } from './components/IntakePortal';
@@ -15,9 +26,11 @@ import { MobileSosApp } from './components/MobileSosApp';
 import { TacticalMap } from './components/TacticalMap';
 import { WeightsPanel } from './components/WeightsPanel';
 import { IncidentQueue } from './components/IncidentQueue';
-import { AppStateResponse, ScenarioMeta, UnitStatus, UrgencyWeights } from './types';
+import { AppStateResponse, CommanderUser, ScenarioMeta, UnitStatus, UrgencyWeights } from './types';
 
 export function App() {
+  const [authToken, setAuthToken] = useState<string>(() => getAuthToken());
+  const [authUser, setAuthUser] = useState<CommanderUser | null>(() => getAuthUser());
   const [state, setState] = useState<AppStateResponse | null>(null);
   const [scenarios, setScenarios] = useState<ScenarioMeta[]>([]);
   const [screen, setScreen] = useState<'command' | 'intake' | 'sos'>(() => {
@@ -32,6 +45,25 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [backendInput, setBackendInput] = useState<string>(() => getApiOrigin());
 
+  const handleLogout = () => {
+    clearAuthSession();
+    setAuthToken('');
+    setAuthUser(null);
+    setState(null);
+    setScenarios([]);
+    setWsConnected(false);
+    setError(null);
+  };
+
+  useEffect(() => {
+    registerUnauthorizedHandler(() => {
+      setAuthToken('');
+      setAuthUser(null);
+      setState(null);
+      setWsConnected(false);
+    });
+  }, []);
+
   const loadInitial = async () => {
     try {
       const [sc, st] = await Promise.all([api.getScenarios(), api.getState()]);
@@ -44,6 +76,11 @@ export function App() {
   };
 
   useEffect(() => {
+    if (!authToken) {
+      setWsConnected(false);
+      return;
+    }
+
     loadInitial();
 
     const wsUrl = getWsUrl();
@@ -79,7 +116,7 @@ export function App() {
       closed = true;
       ws?.close();
     };
-  }, []);
+  }, [authToken]);
 
   const switchScreen = (next: 'command' | 'intake' | 'sos') => {
     setScreen(next);
@@ -102,12 +139,36 @@ export function App() {
     }
   };
 
+  if (screen === 'sos') {
+    return (
+      <MobileSosApp
+        state={state}
+        wsConnected={wsConnected}
+        onStateSynced={setState}
+        onOpenCommand={() => switchScreen('command')}
+      />
+    );
+  }
+
+  if (!authToken) {
+    return (
+      <CommanderLogin
+        onAuthenticated={(token, user) => {
+          setAuthToken(token);
+          setAuthUser(user);
+          setError(null);
+        }}
+        onSwitchToSos={() => switchScreen('sos')}
+      />
+    );
+  }
+
   if (!state) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-[#EDE1D1] p-6 text-[#362017]">
         {error ? (
           <div className="max-w-md rounded-2xl border border-[#C9B399] bg-[#FFFDF9] p-6 text-center shadow-sm">
-            <h1 className="text-base font-bold text-[#362017]">Backend Connection Needed</h1>
+            <h1 className="text-base font-bold text-[#362017]">Rakshak-108 Connection Needed</h1>
             <p className="mt-2 text-xs text-[#5D4037]">{error}</p>
             <div className="mt-4 text-left">
               <label className="text-[11px] font-bold text-[#4E2E20]">
@@ -117,23 +178,31 @@ export function App() {
                 type="text"
                 value={backendInput}
                 onChange={(e) => setBackendInput(e.target.value)}
-                placeholder="https://your-backend.onrender.com"
+                placeholder="https://ap108-emergency-backend.onrender.com"
                 className="mt-1 w-full rounded-lg border border-[#C9B399] bg-[#FAF3E8] px-3 py-1.5 text-xs text-[#2B1810]"
               />
             </div>
-            <button
-              onClick={() => {
-                setApiOrigin(backendInput);
-                window.location.reload();
-              }}
-              className="mt-4 rounded-xl bg-[#4E2E20] px-4 py-2 text-xs font-semibold text-white"
-            >
-              Connect &amp; Reload
-            </button>
+            <div className="mt-4 flex justify-center gap-2">
+              <button
+                onClick={() => {
+                  setApiOrigin(backendInput);
+                  window.location.reload();
+                }}
+                className="rounded-xl bg-[#4E2E20] px-4 py-2 text-xs font-semibold text-white"
+              >
+                Connect &amp; Reload
+              </button>
+              <button
+                onClick={handleLogout}
+                className="rounded-xl border border-[#C9B399] bg-[#FAF3E8] px-4 py-2 text-xs font-semibold text-[#4E2E20]"
+              >
+                Sign Out
+              </button>
+            </div>
           </div>
         ) : (
           <div className="text-sm font-semibold text-[#4E2E20]">
-            Loading AP-108 Emergency Command Center...
+            Loading Rakshak-108 Emergency Command Center...
           </div>
         )}
       </div>
@@ -158,17 +227,6 @@ export function App() {
   const allocatedTotal = activeMissions.length + pendingAllocations.length;
   const activeIncidentsCount = state.incidents.filter((i) => i.status !== 'RESOLVED').length;
 
-  if (screen === 'sos') {
-    return (
-      <MobileSosApp
-        state={state}
-        wsConnected={wsConnected}
-        onStateSynced={setState}
-        onOpenCommand={() => switchScreen('command')}
-      />
-    );
-  }
-
   return (
     <div className="min-h-screen bg-[#F3EAE0] text-[#2B1810]">
       {/* Rich Espresso Brown Executive Header */}
@@ -181,7 +239,7 @@ export function App() {
             <div>
               <div className="flex items-center gap-2.5">
                 <h1 className="text-base font-bold tracking-tight text-[#FFFDF9]">
-                  AP-108 Emergency Dispatch Command
+                  Rakshak-108 Command Center
                 </h1>
                 <span className="rounded-full border border-[#7A4B36] bg-[#4A2C20] px-2.5 py-0.5 text-[11px] font-medium text-[#EBD7BE]">
                   Visakhapatnam &amp; Vizianagaram
@@ -288,6 +346,19 @@ export function App() {
             >
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
+            {authUser && (
+              <div className="flex items-center gap-1.5 rounded-xl border border-[#7A4B36] bg-[#1F110B] px-2.5 py-1 text-[11px] text-[#EBD7BE]">
+                <span className="hidden sm:inline">{authUser.email}</span>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  title="Sign out of Rakshak-108 Command Center"
+                  className="inline-flex items-center gap-1 rounded-lg bg-[#4A2C20] px-2 py-0.5 text-[11px] font-semibold text-[#FFFDF9] hover:bg-[#5C3422]"
+                >
+                  <LogOut className="h-3 w-3" /> Sign Out
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </header>

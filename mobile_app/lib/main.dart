@@ -18,7 +18,7 @@ class Ap108SosApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'AP-108 Voice SOS',
+      title: 'Rakshak-108 Voice SOS',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
@@ -31,6 +31,7 @@ class Ap108SosApp extends StatelessWidget {
         ),
       ),
       home: const VoiceSosHomePage(),
+      // App title branded cleanly
     );
   }
 }
@@ -275,13 +276,14 @@ class _VoiceSosHomePageState extends State<VoiceSosHomePage> {
     _pollTimer?.cancel();
     if (_trackedIncidentId == null) return;
     _pollTimer = Timer.periodic(const Duration(seconds: 3), (_) async {
-      if (_trackedIncidentId == null || _cleanBaseUrl.isEmpty) return;
+      final tid = _trackedIncidentId;
+      if (tid == null || _cleanBaseUrl.isEmpty) return;
       try {
         final resp = await http
-            .get(Uri.parse('$_cleanBaseUrl/api/state'))
+            .get(Uri.parse('$_cleanBaseUrl/api/sos/track/${Uri.encodeComponent(tid)}'))
             .timeout(const Duration(seconds: 4));
         if (resp.statusCode == 200 && mounted) {
-          _applyServerState(jsonDecode(resp.body) as Map<String, dynamic>);
+          _applyTrackingPayload(jsonDecode(resp.body) as Map<String, dynamic>);
         }
       } catch (_) {
         // Ignore transient network drops while polling
@@ -293,52 +295,56 @@ class _VoiceSosHomePageState extends State<VoiceSosHomePage> {
     Map<String, dynamic> data, {
     Map<String, dynamic>? receiptOverride,
   }) {
+    final tracking = data['tracking'] as Map<String, dynamic>?;
+    if (tracking != null) {
+      _applyTrackingPayload(tracking, receiptOverride: receiptOverride);
+      return;
+    }
     final targetId = (receiptOverride?['incident_id'] as String?) ?? _trackedIncidentId;
     if (targetId == null) return;
+    setState(() {
+      _serverReachable = true;
+      _trackedIncidentId = targetId;
+      _trackedTitle = receiptOverride?['incident_title'] as String?;
+      _vulnerableReason = receiptOverride?['vulnerable_reason'] as String?;
+      _dispatchStage = 'Signal logged — checking unit dispatch...';
+    });
+  }
 
-    final incidents = (data['incidents'] as List<dynamic>? ?? []);
-    Map<String, dynamic>? matchedInc;
-    for (final item in incidents) {
-      final m = item as Map<String, dynamic>;
-      if (m['id'] == targetId) {
-        matchedInc = m;
-        break;
-      }
-    }
+  void _applyTrackingPayload(
+    Map<String, dynamic> track, {
+    Map<String, dynamic>? receiptOverride,
+  }) {
+    final targetId = (track['incident_id'] as String?) ??
+        (receiptOverride?['incident_id'] as String?) ??
+        _trackedIncidentId;
+    if (targetId == null) return;
 
-    final activeMissions = (data['active_missions'] as List<dynamic>? ?? [])
-        .cast<Map<String, dynamic>>()
-        .where((m) => m['incident_id'] == targetId)
-        .toList();
-
-    final planAllocs = ((data['plan']?['allocations'] as List<dynamic>?) ?? [])
-        .cast<Map<String, dynamic>>()
-        .where((a) => a['incident_id'] == targetId)
-        .toList();
+    final rawStage = (track['stage'] as String?) ?? 'QUEUED';
+    final assigned = (track['assigned_units'] as List<dynamic>? ?? [])
+        .cast<Map<String, dynamic>>();
 
     String stage = 'Processing dispatch recommendation...';
-    List<String> units = [];
-    if (matchedInc?['status'] == 'RESOLVED') {
+    if (rawStage == 'RESOLVED') {
       stage = 'Emergency marked completed.';
       _pollTimer?.cancel();
-    } else if (activeMissions.isNotEmpty) {
+    } else if (rawStage == 'DISPATCHED') {
       stage = 'Help Dispatched — Units En Route!';
-      units = activeMissions
-          .map((m) => '${m['unit_callsign']} (~${(m['eta_min'] as num).round()} min)')
-          .toList();
-    } else if (planAllocs.isNotEmpty) {
+    } else if (rawStage == 'AWAITING_COMMANDER') {
       stage = 'Units Selected — Awaiting Commander Approval';
-      units = planAllocs
-          .map((a) => '${a['unit_callsign']} (~${(a['eta_min'] as num).round()} min)')
-          .toList();
     }
+
+    final units = assigned
+        .map((u) => '${u['unit_callsign']} (~${((u['eta_min'] as num?) ?? 0).round()} min)')
+        .toList();
 
     setState(() {
       _serverReachable = true;
       _trackedIncidentId = targetId;
-      _trackedTitle = (matchedInc?['title'] as String?) ?? (receiptOverride?['incident_title'] as String?);
-      _trackedZone = matchedInc != null ? '${matchedInc['zone']} (${matchedInc['district']})' : null;
-      _vulnerableReason = (matchedInc?['vulnerable_reason'] as String?) ?? (receiptOverride?['vulnerable_reason'] as String?);
+      _trackedTitle = (track['title'] as String?) ?? (receiptOverride?['incident_title'] as String?);
+      _trackedZone = track['zone'] as String?;
+      _vulnerableReason = (track['vulnerable_reason'] as String?) ??
+          (receiptOverride?['vulnerable_reason'] as String?);
       _dispatchStage = stage;
       _assignedUnits = units;
     });
@@ -382,7 +388,7 @@ class _VoiceSosHomePageState extends State<VoiceSosHomePage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'AP-108 Voice SOS',
+                                'Rakshak-108 Voice SOS',
                                 style: TextStyle(
                                   color: Color(0xFFFFFDF9),
                                   fontSize: 16,
