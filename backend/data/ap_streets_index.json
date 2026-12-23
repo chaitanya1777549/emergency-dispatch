@@ -1,0 +1,3410 @@
+[
+  {
+    "name": "Anakapalli Main Road",
+    "lat": 17.685676,
+    "lon": 82.987645,
+    "nearest_node": 6032715729
+  },
+  {
+    "name": "Anakapalli - Visakhapatnam - Anandapuram Main Road - Old NH16 Road",
+    "lat": 17.734307,
+    "lon": 83.313187,
+    "nearest_node": 5296844329
+  },
+  {
+    "name": "Anakapalli - Visakhapatnam - Anandapuram Main Road Flyover",
+    "lat": 17.740179,
+    "lon": 83.234118,
+    "nearest_node": 8178532076
+  },
+  {
+    "name": "Anakapalle - Chodavaram Road",
+    "lat": 17.693938,
+    "lon": 83.002199,
+    "nearest_node": 1056561397
+  },
+  {
+    "name": "Sheela Nagar Road",
+    "lat": 17.719221,
+    "lon": 83.200869,
+    "nearest_node": 8204813885
+  },
+  {
+    "name": "Gajuwaka - Scindia Road",
+    "lat": 17.689696,
+    "lon": 83.237108,
+    "nearest_node": 4965348103
+  },
+  {
+    "name": "Simhachalam Road",
+    "lat": 17.771544,
+    "lon": 83.238755,
+    "nearest_node": 12899710731
+  },
+  {
+    "name": "Vishakapatnam - Srungavarapukota - Araku Road",
+    "lat": 17.743863,
+    "lon": 83.229818,
+    "nearest_node": 7515276491
+  },
+  {
+    "name": "Balacheruvu Road",
+    "lat": 17.654141,
+    "lon": 83.196137,
+    "nearest_node": 4014609671
+  },
+  {
+    "name": "Yelamanchili - Gajuwaka Road",
+    "lat": 17.643335,
+    "lon": 83.128783,
+    "nearest_node": 12908833944
+  },
+  {
+    "name": "Sector 8 Road",
+    "lat": 17.651466,
+    "lon": 83.139566,
+    "nearest_node": 1389176666
+  },
+  {
+    "name": "Kurmannapalem Road Flyover",
+    "lat": 17.699715,
+    "lon": 83.15916,
+    "nearest_node": 8204875040
+  },
+  {
+    "name": "Kurmannapalem Road",
+    "lat": 17.708821,
+    "lon": 83.147327,
+    "nearest_node": 5307811982
+  },
+  {
+    "name": "BRTS Bus lane",
+    "lat": 17.733475,
+    "lon": 83.275015,
+    "nearest_node": 3763334795
+  },
+  {
+    "name": "100 FT Road",
+    "lat": 17.679429,
+    "lon": 83.194132,
+    "nearest_node": 5987493785
+  },
+  {
+    "name": "Anakapalli - Visakhapatnam - Anandapuram Main Road - Old NH16 Road Anakapalli - Visakhapatnam - Anandapuram Main Road - Old NH16 Road",
+    "lat": 17.683405,
+    "lon": 83.196569,
+    "nearest_node": 2279803368
+  },
+  {
+    "name": "Paravada - Lankelapalem - Asakapalli Road",
+    "lat": 17.687779,
+    "lon": 83.096725,
+    "nearest_node": 5951039357
+  },
+  {
+    "name": "VSKP STEEL PLANT Hospital Road",
+    "lat": 17.662403,
+    "lon": 83.143807,
+    "nearest_node": 5077099884
+  },
+  {
+    "name": "Anakapalle - Pudimadaka Road",
+    "lat": 17.637746,
+    "lon": 82.990824,
+    "nearest_node": 5951039275
+  },
+  {
+    "name": "Anakapalle Bypass",
+    "lat": 17.683669,
+    "lon": 82.985904,
+    "nearest_node": 2280110204
+  },
+  {
+    "name": "Appikonda Road",
+    "lat": 17.577653,
+    "lon": 83.167157,
+    "nearest_node": 8176634452
+  },
+  {
+    "name": "Palavalasa Village Road",
+    "lat": 17.578426,
+    "lon": 83.152456,
+    "nearest_node": 2417951289
+  },
+  {
+    "name": "Auto Nagar Road",
+    "lat": 17.696279,
+    "lon": 83.187424,
+    "nearest_node": 4873359603
+  },
+  {
+    "name": "Mindi Road",
+    "lat": 17.704807,
+    "lon": 83.217229,
+    "nearest_node": 8166703501
+  },
+  {
+    "name": "Poolbagh Road",
+    "lat": 17.685736,
+    "lon": 83.010661,
+    "nearest_node": 2843501635
+  },
+  {
+    "name": "Vuda 80 ft Road",
+    "lat": 17.683353,
+    "lon": 83.205186,
+    "nearest_node": 6830666842
+  },
+  {
+    "name": "BC Road",
+    "lat": 17.682525,
+    "lon": 83.21605,
+    "nearest_node": 6830656747
+  },
+  {
+    "name": "Nadupuru road",
+    "lat": 17.679984,
+    "lon": 83.206384,
+    "nearest_node": 5304477364
+  },
+  {
+    "name": "Bijjanakonda Road",
+    "lat": 17.707615,
+    "lon": 83.021408,
+    "nearest_node": 3316932999
+  },
+  {
+    "name": "Duddupalem  Village Road",
+    "lat": 17.787467,
+    "lon": 82.988109,
+    "nearest_node": 5295047479
+  },
+  {
+    "name": "Bheemunipatnam - Narsipatnam Road",
+    "lat": 17.889999,
+    "lon": 83.401375,
+    "nearest_node": 8906616955
+  },
+  {
+    "name": "Service Road",
+    "lat": 17.963508,
+    "lon": 83.424969,
+    "nearest_node": 11615124952
+  },
+  {
+    "name": "Sabbavaram Road",
+    "lat": 17.78971,
+    "lon": 83.122693,
+    "nearest_node": 4165875055
+  },
+  {
+    "name": "CISF Quarters Road",
+    "lat": 17.647795,
+    "lon": 83.172804,
+    "nearest_node": 3487945338
+  },
+  {
+    "name": "BRTS Bus Lane",
+    "lat": 17.754028,
+    "lon": 83.21756,
+    "nearest_node": 6836148928
+  },
+  {
+    "name": "Gangavaram Village Road",
+    "lat": 17.718874,
+    "lon": 83.136776,
+    "nearest_node": 12874800906
+  },
+  {
+    "name": "Simhachalam - Pinagadi Road",
+    "lat": 17.773968,
+    "lon": 83.228346,
+    "nearest_node": 5307877657
+  },
+  {
+    "name": "K Kotapadu - Ayyannapalem - Pinagadi Road",
+    "lat": 17.845503,
+    "lon": 83.124282,
+    "nearest_node": 5296874978
+  },
+  {
+    "name": "Yarada - Gangavaram Road",
+    "lat": 17.656267,
+    "lon": 83.211903,
+    "nearest_node": 4015135142
+  },
+  {
+    "name": "vombay colony",
+    "lat": 17.670715,
+    "lon": 83.218659,
+    "nearest_node": 5259825075
+  },
+  {
+    "name": "Ring Road",
+    "lat": 17.693894,
+    "lon": 83.007414,
+    "nearest_node": 6935579233
+  },
+  {
+    "name": "Marturu Road",
+    "lat": 17.72877,
+    "lon": 83.007273,
+    "nearest_node": 5293581511
+  },
+  {
+    "name": "Naravavanipalem Village Road",
+    "lat": 17.816541,
+    "lon": 83.222153,
+    "nearest_node": 5304144438
+  },
+  {
+    "name": "NH16 Service Road",
+    "lat": 17.792449,
+    "lon": 83.136256,
+    "nearest_node": 11499392838
+  },
+  {
+    "name": "Phase - 1 Road",
+    "lat": 17.623019,
+    "lon": 83.103348,
+    "nearest_node": 10538765799
+  },
+  {
+    "name": "Nagavaram Road",
+    "lat": 17.598406,
+    "lon": 83.035683,
+    "nearest_node": 5304302464
+  },
+  {
+    "name": "Pendurthi Road",
+    "lat": 17.826751,
+    "lon": 83.21565,
+    "nearest_node": 8167590693
+  },
+  {
+    "name": "Gangavaram Port Road",
+    "lat": 17.663587,
+    "lon": 83.192696,
+    "nearest_node": 8193376677
+  },
+  {
+    "name": "Anakapalli - Visakhapatnam - Anakapalli - Visakhapatnam - Anandapuram Main Road - Old NH16 Road Main Road ( Old NH16 Road )",
+    "lat": 17.729744,
+    "lon": 83.218385,
+    "nearest_node": 7743847111
+  },
+  {
+    "name": "nstl road",
+    "lat": 17.745093,
+    "lon": 83.234064,
+    "nearest_node": 6830159756
+  },
+  {
+    "name": "Anakapalli - Visakhapatnam - Anandapuram Main Road ( Old NH16 Road )",
+    "lat": 17.684855,
+    "lon": 83.164373,
+    "nearest_node": 6836102308
+  },
+  {
+    "name": "Anakapalli - Visakhapatnam - Anandapuram Anakapalli - Visakhapatnam - Anandapuram Main Road - Old NH16 Road Road ( Old NH16 Road )",
+    "lat": 17.739675,
+    "lon": 83.23405,
+    "nearest_node": 8178532076
+  },
+  {
+    "name": "Vishakapatnam - Srungavarapukota - Araku Road Flyover",
+    "lat": 17.743174,
+    "lon": 83.234292,
+    "nearest_node": 9152078993
+  },
+  {
+    "name": "Pendurthi railway station road",
+    "lat": 17.81245,
+    "lon": 83.197233,
+    "nearest_node": 5304123881
+  },
+  {
+    "name": "SBI Bank Rd",
+    "lat": 17.806168,
+    "lon": 83.206554,
+    "nearest_node": 8180537885
+  },
+  {
+    "name": "Gnanapuram ( Visakhapatnam Railway Station Back Side ) - NAD  Junction Road",
+    "lat": 17.740104,
+    "lon": 83.250843,
+    "nearest_node": 8178403290
+  },
+  {
+    "name": "BARC Vizag road",
+    "lat": 17.573414,
+    "lon": 83.032109,
+    "nearest_node": 4012739055
+  },
+  {
+    "name": "Visakhapatnam Bypass",
+    "lat": 17.760861,
+    "lon": 83.097171,
+    "nearest_node": 11553369104
+  },
+  {
+    "name": "Vishakapatnam Bypass",
+    "lat": 17.893456,
+    "lon": 83.363161,
+    "nearest_node": 5297361252
+  },
+  {
+    "name": "Vizianagaram - Bhimasingi - Kottavalasa Road",
+    "lat": 18.076592,
+    "lon": 83.379156,
+    "nearest_node": 8204726797
+  },
+  {
+    "name": "Jaddetivalasa Road",
+    "lat": 18.027176,
+    "lon": 83.231095,
+    "nearest_node": 4012580405
+  },
+  {
+    "name": "Bhimasingi - Srungavarapukota Road",
+    "lat": 18.05731,
+    "lon": 83.223746,
+    "nearest_node": 11608069201
+  },
+  {
+    "name": "Devarapalli Road",
+    "lat": 17.928184,
+    "lon": 83.129369,
+    "nearest_node": 11435345496
+  },
+  {
+    "name": "Venkannapalem - Anandapuram Road",
+    "lat": 17.946461,
+    "lon": 83.04689,
+    "nearest_node": 12909346252
+  },
+  {
+    "name": "Sompuram - Anandapuram Road",
+    "lat": 18.036929,
+    "lon": 83.141426,
+    "nearest_node": 11024167172
+  },
+  {
+    "name": "Jagayyapeta - Gudivada Road",
+    "lat": 18.027848,
+    "lon": 83.107894,
+    "nearest_node": 6080774826
+  },
+  {
+    "name": "Alamanda Bhimavaram - M, Alamanda Road",
+    "lat": 17.919286,
+    "lon": 83.009644,
+    "nearest_node": 6847228487
+  },
+  {
+    "name": "Tummikapalli - Kothavalasa",
+    "lat": 17.904597,
+    "lon": 83.177951,
+    "nearest_node": 6866280442
+  },
+  {
+    "name": "Underpass",
+    "lat": 17.897126,
+    "lon": 83.185251,
+    "nearest_node": 3316908180
+  },
+  {
+    "name": "Bus Lane Road",
+    "lat": 17.821492,
+    "lon": 83.205253,
+    "nearest_node": 11180460340
+  },
+  {
+    "name": "Devarapalle Road",
+    "lat": 17.913322,
+    "lon": 83.186404,
+    "nearest_node": 3316908190
+  },
+  {
+    "name": "Beach Road",
+    "lat": 17.788827,
+    "lon": 83.385701,
+    "nearest_node": 8167376671
+  },
+  {
+    "name": "Raja Ram Mohan Roy Road",
+    "lat": 17.704566,
+    "lon": 83.295492,
+    "nearest_node": 2843836087
+  },
+  {
+    "name": "Town Kotha Road",
+    "lat": 17.711921,
+    "lon": 83.30262,
+    "nearest_node": 1171737379
+  },
+  {
+    "name": "Bowdara Road",
+    "lat": 17.712461,
+    "lon": 83.294436,
+    "nearest_node": 8201170976
+  },
+  {
+    "name": "Jugde Court Road",
+    "lat": 17.71332,
+    "lon": 83.30332,
+    "nearest_node": 3759895611
+  },
+  {
+    "name": "Waltair Main Road",
+    "lat": 17.72215,
+    "lon": 83.316864,
+    "nearest_node": 5956687237
+  },
+  {
+    "name": "Krishna College Road",
+    "lat": 17.740665,
+    "lon": 83.323248,
+    "nearest_node": 2843827866
+  },
+  {
+    "name": "Oota Gedda Road",
+    "lat": 17.718139,
+    "lon": 83.317234,
+    "nearest_node": 3759958266
+  },
+  {
+    "name": "Nowroji Road",
+    "lat": 17.715441,
+    "lon": 83.309919,
+    "nearest_node": 1590904246
+  },
+  {
+    "name": "Thatichetlapalem Road",
+    "lat": 17.72893,
+    "lon": 83.290073,
+    "nearest_node": 3762183239
+  },
+  {
+    "name": "Visalakshinagar Main Road",
+    "lat": 17.754575,
+    "lon": 83.348278,
+    "nearest_node": 5992196775
+  },
+  {
+    "name": "Jail Road",
+    "lat": 17.719155,
+    "lon": 83.306067,
+    "nearest_node": 8212133733
+  },
+  {
+    "name": "NTR Road",
+    "lat": 17.766173,
+    "lon": 83.358729,
+    "nearest_node": 5293278665
+  },
+  {
+    "name": "Costal Battery Road",
+    "lat": 17.706718,
+    "lon": 83.30895,
+    "nearest_node": 3759842061
+  },
+  {
+    "name": "Rednam Gardens Road",
+    "lat": 17.718129,
+    "lon": 83.309095,
+    "nearest_node": 1054294687
+  },
+  {
+    "name": "AVN College Down Road",
+    "lat": 17.703639,
+    "lon": 83.302568,
+    "nearest_node": 2837595838
+  },
+  {
+    "name": "Vip Road",
+    "lat": 17.726769,
+    "lon": 83.316132,
+    "nearest_node": 12464081271
+  },
+  {
+    "name": "Siripuram Road , Jagapathi Palaza Road, Sampath Vinayaka Temple Road",
+    "lat": 17.724267,
+    "lon": 83.311413,
+    "nearest_node": 8227328002
+  },
+  {
+    "name": "Scindia Road",
+    "lat": 17.690139,
+    "lon": 83.268221,
+    "nearest_node": 5276845644
+  },
+  {
+    "name": "Yenadada Road",
+    "lat": 17.781511,
+    "lon": 83.359981,
+    "nearest_node": 6956544438
+  },
+  {
+    "name": "Karakachettu Road , Waltair Main Road",
+    "lat": 17.730755,
+    "lon": 83.3317,
+    "nearest_node": 2837616285
+  },
+  {
+    "name": "Krishna Nagar Road",
+    "lat": 17.709266,
+    "lon": 83.310205,
+    "nearest_node": 2636339947
+  },
+  {
+    "name": "Railway Market Road",
+    "lat": 17.72286,
+    "lon": 83.297754,
+    "nearest_node": 8212085369
+  },
+  {
+    "name": "South Jail Road",
+    "lat": 17.720395,
+    "lon": 83.296404,
+    "nearest_node": 13085046707
+  },
+  {
+    "name": "Chitralaya Road",
+    "lat": 17.712741,
+    "lon": 83.299737,
+    "nearest_node": 4845921721
+  },
+  {
+    "name": "75 Feet Road",
+    "lat": 17.710099,
+    "lon": 83.29521,
+    "nearest_node": 1054333776
+  },
+  {
+    "name": "Port Gymkhana Club Road",
+    "lat": 17.71409,
+    "lon": 83.292102,
+    "nearest_node": 5938505316
+  },
+  {
+    "name": "Sagar Nagar Road",
+    "lat": 17.769719,
+    "lon": 83.363125,
+    "nearest_node": 6953324896
+  },
+  {
+    "name": "Chandragupta Marg",
+    "lat": 17.713159,
+    "lon": 83.298929,
+    "nearest_node": 4845919918
+  },
+  {
+    "name": "Town Kotha Road , Agraharam Road",
+    "lat": 17.702953,
+    "lon": 83.294055,
+    "nearest_node": 8208618830
+  },
+  {
+    "name": "Dondaparthi Road , Railway Market Road",
+    "lat": 17.725325,
+    "lon": 83.298922,
+    "nearest_node": 4053034669
+  },
+  {
+    "name": "Visakhapatnam Railway Station Road",
+    "lat": 17.724958,
+    "lon": 83.304756,
+    "nearest_node": 8209523131
+  },
+  {
+    "name": "Dondaparthi Road",
+    "lat": 17.725751,
+    "lon": 83.298998,
+    "nearest_node": 13316889146
+  },
+  {
+    "name": "Dr. BR Ambedkar Margam",
+    "lat": 17.704879,
+    "lon": 83.304828,
+    "nearest_node": 5977605464
+  },
+  {
+    "name": "Zilla Parishad Road",
+    "lat": 18.107345,
+    "lon": 83.396732,
+    "nearest_node": 1597359745
+  },
+  {
+    "name": "New Colony Road",
+    "lat": 17.727362,
+    "lon": 83.297313,
+    "nearest_node": 1054407889
+  },
+  {
+    "name": "Akkayyapalem Main Road",
+    "lat": 17.728537,
+    "lon": 83.299164,
+    "nearest_node": 1590904418
+  },
+  {
+    "name": "Akkayyapalem Road",
+    "lat": 17.735764,
+    "lon": 83.299926,
+    "nearest_node": 6232368730
+  },
+  {
+    "name": "Pandurangaswamy Temple Road",
+    "lat": 17.715289,
+    "lon": 83.321764,
+    "nearest_node": 2636174671
+  },
+  {
+    "name": "2 nd Lane dwaraka nagar",
+    "lat": 17.72675,
+    "lon": 83.305079,
+    "nearest_node": 3762136404
+  },
+  {
+    "name": "Gurudwara Junction - Dwarakanagar Road",
+    "lat": 17.728385,
+    "lon": 83.306532,
+    "nearest_node": 5933526647
+  },
+  {
+    "name": "Akkayyapalem 80 Feet Rd",
+    "lat": 17.735385,
+    "lon": 83.298838,
+    "nearest_node": 4845383926
+  },
+  {
+    "name": "Port Main Road",
+    "lat": 17.716617,
+    "lon": 83.275733,
+    "nearest_node": 3763312622
+  },
+  {
+    "name": "Yarada Village Road",
+    "lat": 17.678051,
+    "lon": 83.263271,
+    "nearest_node": 3993728532
+  },
+  {
+    "name": "Scindia - Dolphin Hill Road",
+    "lat": 17.687075,
+    "lon": 83.271301,
+    "nearest_node": 8192927380
+  },
+  {
+    "name": "Madhavadhara main road",
+    "lat": 17.746209,
+    "lon": 83.258227,
+    "nearest_node": 4063790410
+  },
+  {
+    "name": "Police Colony Road",
+    "lat": 17.742464,
+    "lon": 83.273278,
+    "nearest_node": 1590904585
+  },
+  {
+    "name": "Yarada Beach Road",
+    "lat": 17.687333,
+    "lon": 83.258815,
+    "nearest_node": 5269935985
+  },
+  {
+    "name": "Siripuram Junction Road",
+    "lat": 17.721017,
+    "lon": 83.319859,
+    "nearest_node": 4207771194
+  },
+  {
+    "name": "Sankaramatam Road",
+    "lat": 17.730401,
+    "lon": 83.303888,
+    "nearest_node": 1590904459
+  },
+  {
+    "name": "Dimond Park Road",
+    "lat": 17.725789,
+    "lon": 83.303414,
+    "nearest_node": 5933526661
+  },
+  {
+    "name": "RTC Complex Road",
+    "lat": 17.724099,
+    "lon": 83.305688,
+    "nearest_node": 7242136264
+  },
+  {
+    "name": "Ram Nagar Road",
+    "lat": 17.720595,
+    "lon": 83.311147,
+    "nearest_node": 1818995832
+  },
+  {
+    "name": "Siripuram Road , Jagapathi Palaza Road",
+    "lat": 17.722852,
+    "lon": 83.317818,
+    "nearest_node": 13026515138
+  },
+  {
+    "name": "Chinna Waltair Main Road",
+    "lat": 17.72288,
+    "lon": 83.332966,
+    "nearest_node": 4054280813
+  },
+  {
+    "name": "Venkojipalem Road",
+    "lat": 17.746135,
+    "lon": 83.331353,
+    "nearest_node": 3760447471
+  },
+  {
+    "name": "MVP Double Road",
+    "lat": 17.740597,
+    "lon": 83.337545,
+    "nearest_node": 3998809667
+  },
+  {
+    "name": "Daspalla Hills Road",
+    "lat": 17.715484,
+    "lon": 83.31118,
+    "nearest_node": 6839127540
+  },
+  {
+    "name": "Road Number 3",
+    "lat": 17.715729,
+    "lon": 83.313975,
+    "nearest_node": 3759859562
+  },
+  {
+    "name": "Siripuram Road",
+    "lat": 17.7198,
+    "lon": 83.317765,
+    "nearest_node": 8211997114
+  },
+  {
+    "name": "Governor Bungalow Road;Waltair Main Road",
+    "lat": 17.722771,
+    "lon": 83.317362,
+    "nearest_node": 13026515138
+  },
+  {
+    "name": "Sivajipalem Road",
+    "lat": 17.732144,
+    "lon": 83.333845,
+    "nearest_node": 6257267292
+  },
+  {
+    "name": "Adarsh Nagar Road",
+    "lat": 17.735665,
+    "lon": 83.333658,
+    "nearest_node": 6944311847
+  },
+  {
+    "name": "TTD Circle",
+    "lat": 17.74119,
+    "lon": 83.334648,
+    "nearest_node": 1157816443
+  },
+  {
+    "name": "Muvvala Vari Street",
+    "lat": 17.746885,
+    "lon": 83.336433,
+    "nearest_node": 4026156253
+  },
+  {
+    "name": "Chinna Waltair Road",
+    "lat": 17.723461,
+    "lon": 83.33264,
+    "nearest_node": 12179834711
+  },
+  {
+    "name": "Simhachalam - Hanumanthuwaka Road",
+    "lat": 17.762169,
+    "lon": 83.305032,
+    "nearest_node": 5937570428
+  },
+  {
+    "name": "Simhachalam Temple Ghat Road",
+    "lat": 17.776378,
+    "lon": 83.259375,
+    "nearest_node": 8170523071
+  },
+  {
+    "name": "HB Colony Road",
+    "lat": 17.743392,
+    "lon": 83.314396,
+    "nearest_node": 5992386902
+  },
+  {
+    "name": "KRM Colony Main Road",
+    "lat": 17.743047,
+    "lon": 83.315857,
+    "nearest_node": 8208958901
+  },
+  {
+    "name": "Jagadamba One Way",
+    "lat": 17.710498,
+    "lon": 83.304805,
+    "nearest_node": 1171737377
+  },
+  {
+    "name": "Agraharam Road",
+    "lat": 17.700997,
+    "lon": 83.298858,
+    "nearest_node": 1190633647
+  },
+  {
+    "name": "Hill top Road",
+    "lat": 17.749327,
+    "lon": 83.341939,
+    "nearest_node": 5743498341
+  },
+  {
+    "name": "Kailasgiri Road",
+    "lat": 17.753629,
+    "lon": 83.343894,
+    "nearest_node": 3270071309
+  },
+  {
+    "name": "Pothinamallayya Palem Road",
+    "lat": 17.809541,
+    "lon": 83.334027,
+    "nearest_node": 5293404464
+  },
+  {
+    "name": "Grace Lane",
+    "lat": 17.806224,
+    "lon": 83.350114,
+    "nearest_node": 4508999147
+  },
+  {
+    "name": "Kancharapalem FlyoverKancharapalem Flyover - Gnanapuram ( Visakhapatnam Railway Station Back Side ) - NAD  JunctionRoad",
+    "lat": 17.728893,
+    "lon": 83.281269,
+    "nearest_node": 3763340810
+  },
+  {
+    "name": "Kancharapalem Flyover - Gnanapuram ( Visakhapatnam Railway Station Back Side ) - NAD  Junction Road",
+    "lat": 17.732152,
+    "lon": 83.278236,
+    "nearest_node": 13823306067
+  },
+  {
+    "name": "Thatichetlapalem - NAD Junction Road",
+    "lat": 17.733568,
+    "lon": 83.28729,
+    "nearest_node": 3763290894
+  },
+  {
+    "name": "Railway New Colony",
+    "lat": 17.733915,
+    "lon": 83.292012,
+    "nearest_node": 3762184707
+  },
+  {
+    "name": "Akkayapalem Main Road",
+    "lat": 17.7314,
+    "lon": 83.299382,
+    "nearest_node": 1585387994
+  },
+  {
+    "name": "Seethammadhara Road",
+    "lat": 17.741409,
+    "lon": 83.298788,
+    "nearest_node": 3760159878
+  },
+  {
+    "name": "Kasturi Nagar Road Number 1",
+    "lat": 17.741666,
+    "lon": 83.285641,
+    "nearest_node": 8209883629
+  },
+  {
+    "name": "Kailasapuram Road",
+    "lat": 17.73587,
+    "lon": 83.288214,
+    "nearest_node": 7130348685
+  },
+  {
+    "name": "Madhavadhra Road",
+    "lat": 17.745842,
+    "lon": 83.26954,
+    "nearest_node": 8212409085
+  },
+  {
+    "name": "Swarna Bharathi Road",
+    "lat": 17.728949,
+    "lon": 83.312984,
+    "nearest_node": 5774551764
+  },
+  {
+    "name": "Bullayya College Road",
+    "lat": 17.728544,
+    "lon": 83.311801,
+    "nearest_node": 1622602843
+  },
+  {
+    "name": "MVP Main Road",
+    "lat": 17.744206,
+    "lon": 83.333983,
+    "nearest_node": 1825456308
+  },
+  {
+    "name": "Marikavalasa Road",
+    "lat": 17.795845,
+    "lon": 83.387211,
+    "nearest_node": 8166370387
+  },
+  {
+    "name": "Malatamba Road",
+    "lat": 17.79823,
+    "lon": 83.35066,
+    "nearest_node": 4508999113
+  },
+  {
+    "name": "Dharmapuri Colony Road",
+    "lat": 17.799091,
+    "lon": 83.361565,
+    "nearest_node": 5307682160
+  },
+  {
+    "name": "100 Feet Road",
+    "lat": 17.804406,
+    "lon": 83.357666,
+    "nearest_node": 6950070557
+  },
+  {
+    "name": "Kommadi Main Road",
+    "lat": 17.807604,
+    "lon": 83.355263,
+    "nearest_node": 2279621569
+  },
+  {
+    "name": "APSRTC Isakathota City Bus Stop Road",
+    "lat": 17.742395,
+    "lon": 83.327664,
+    "nearest_node": 5778672553
+  },
+  {
+    "name": "Vuda Layout Road",
+    "lat": 17.750045,
+    "lon": 83.251139,
+    "nearest_node": 5007138423
+  },
+  {
+    "name": "Mithilapuri Colony Road",
+    "lat": 17.811568,
+    "lon": 83.384492,
+    "nearest_node": 8186756552
+  },
+  {
+    "name": "Krishna Road",
+    "lat": 17.743468,
+    "lon": 83.3213,
+    "nearest_node": 2333109133
+  },
+  {
+    "name": "North Main",
+    "lat": 17.719888,
+    "lon": 83.33347,
+    "nearest_node": 2843826145
+  },
+  {
+    "name": "Chikoti Garden Road",
+    "lat": 17.71127,
+    "lon": 83.316093,
+    "nearest_node": 2636339957
+  },
+  {
+    "name": "Ghokale Road",
+    "lat": 17.711956,
+    "lon": 83.313648,
+    "nearest_node": 2636339950
+  },
+  {
+    "name": "Visakha Valley Road",
+    "lat": 17.759737,
+    "lon": 83.352406,
+    "nearest_node": 10538815562
+  },
+  {
+    "name": "Old Head Post Office Road",
+    "lat": 17.693865,
+    "lon": 83.292186,
+    "nearest_node": 2837424492
+  },
+  {
+    "name": "Madhavadhara Temple Road",
+    "lat": 17.750193,
+    "lon": 83.25812,
+    "nearest_node": 6829254672
+  },
+  {
+    "name": "Police Quarters Road",
+    "lat": 17.754503,
+    "lon": 83.33945,
+    "nearest_node": 5992197977
+  },
+  {
+    "name": "Telugu Talli Flyover",
+    "lat": 17.724522,
+    "lon": 83.303242,
+    "nearest_node": 5933526654
+  },
+  {
+    "name": "Visakhapatnam Port Authority Road",
+    "lat": 17.707711,
+    "lon": 83.292773,
+    "nearest_node": 8208542596
+  },
+  {
+    "name": "Golla Street",
+    "lat": 17.764839,
+    "lon": 83.318151,
+    "nearest_node": 3926482898
+  },
+  {
+    "name": "Adarsh nagar-Ravindra Nagar Road",
+    "lat": 17.762682,
+    "lon": 83.327037,
+    "nearest_node": 5937571244
+  },
+  {
+    "name": "Arilova Main Road",
+    "lat": 17.76752,
+    "lon": 83.310862,
+    "nearest_node": 5994638594
+  },
+  {
+    "name": "Arilova Road",
+    "lat": 17.764051,
+    "lon": 83.305597,
+    "nearest_node": 5994638602
+  },
+  {
+    "name": "BRTS Road",
+    "lat": 17.764631,
+    "lon": 83.312886,
+    "nearest_node": 5994638595
+  },
+  {
+    "name": "Sai Baba Marg",
+    "lat": 17.760608,
+    "lon": 83.314764,
+    "nearest_node": 3926488090
+  },
+  {
+    "name": "Yendada Road",
+    "lat": 17.784145,
+    "lon": 83.379155,
+    "nearest_node": 8167412907
+  },
+  {
+    "name": "MVP circle",
+    "lat": 17.743015,
+    "lon": 83.338696,
+    "nearest_node": 5994707955
+  },
+  {
+    "name": "Rama Naidu Studios Road",
+    "lat": 17.806594,
+    "lon": 83.397531,
+    "nearest_node": 4508998363
+  },
+  {
+    "name": "IT Road",
+    "lat": 17.802485,
+    "lon": 83.395828,
+    "nearest_node": 4508998363
+  },
+  {
+    "name": "IT SEZ Road",
+    "lat": 17.799124,
+    "lon": 83.389433,
+    "nearest_node": 4508998517
+  },
+  {
+    "name": "GVMC Park Road",
+    "lat": 17.803001,
+    "lon": 83.347128,
+    "nearest_node": 4508999021
+  },
+  {
+    "name": "Pedda Waltair Depot Junction",
+    "lat": 17.730327,
+    "lon": 83.340134,
+    "nearest_node": 5987472420
+  },
+  {
+    "name": "Ram Nagar Main Road;Waltair Main Road",
+    "lat": 17.719215,
+    "lon": 83.311827,
+    "nearest_node": 3759958277
+  },
+  {
+    "name": "Bakkanapalem Road",
+    "lat": 17.817007,
+    "lon": 83.348594,
+    "nearest_node": 5293326705
+  },
+  {
+    "name": "80 Feet Road",
+    "lat": 17.734938,
+    "lon": 83.303544,
+    "nearest_node": 8208924481
+  },
+  {
+    "name": "Bakkannapalem Road",
+    "lat": 17.815341,
+    "lon": 83.343411,
+    "nearest_node": 8169378644
+  },
+  {
+    "name": "Sambhuvanipalem Village - Madhurawada Road",
+    "lat": 17.813602,
+    "lon": 83.335351,
+    "nearest_node": 5293396850
+  },
+  {
+    "name": "SBI Road",
+    "lat": 17.809161,
+    "lon": 83.339895,
+    "nearest_node": 5293400217
+  },
+  {
+    "name": "Pothinamallayya Palem Road , SBI Road",
+    "lat": 17.807017,
+    "lon": 83.339257,
+    "nearest_node": 8167348950
+  },
+  {
+    "name": "Port Main Road Flyover",
+    "lat": 17.71717,
+    "lon": 83.270244,
+    "nearest_node": 13633685219
+  },
+  {
+    "name": "P. M. Palem Road",
+    "lat": 17.803454,
+    "lon": 83.353327,
+    "nearest_node": 5774405391
+  },
+  {
+    "name": "Ramtakies Road",
+    "lat": 17.726824,
+    "lon": 83.31055,
+    "nearest_node": 5774551773
+  },
+  {
+    "name": "Jewel Apartments Road",
+    "lat": 17.799909,
+    "lon": 83.392466,
+    "nearest_node": 6830206872
+  },
+  {
+    "name": "Law College Road",
+    "lat": 17.795339,
+    "lon": 83.385357,
+    "nearest_node": 14166577068
+  },
+  {
+    "name": "Harbour Park Road",
+    "lat": 17.716509,
+    "lon": 83.31865,
+    "nearest_node": 5977139611
+  },
+  {
+    "name": "Harbour Park road",
+    "lat": 17.712062,
+    "lon": 83.317945,
+    "nearest_node": 6996185777
+  },
+  {
+    "name": "Sarojini Naidu Road",
+    "lat": 17.798884,
+    "lon": 83.367932,
+    "nearest_node": 6839070056
+  },
+  {
+    "name": "Vasundhara Lane Number 6",
+    "lat": 17.793734,
+    "lon": 83.360137,
+    "nearest_node": 9872304359
+  },
+  {
+    "name": "PPothinamallayya Palem Road",
+    "lat": 17.804821,
+    "lon": 83.342724,
+    "nearest_node": 6839940599
+  },
+  {
+    "name": "Bramhagupta Road",
+    "lat": 17.823142,
+    "lon": 83.33324,
+    "nearest_node": 5293295372
+  },
+  {
+    "name": "yarada Beach Road",
+    "lat": 17.652084,
+    "lon": 83.262032,
+    "nearest_node": 8186388775
+  },
+  {
+    "name": "Andhra University Road",
+    "lat": 17.734094,
+    "lon": 83.320107,
+    "nearest_node": 11782288908
+  },
+  {
+    "name": "Dolphin Hill Road",
+    "lat": 17.685789,
+    "lon": 83.273791,
+    "nearest_node": 1054462169
+  },
+  {
+    "name": "Kancharapalem Flyover - Gnanapuram",
+    "lat": 17.728947,
+    "lon": 83.28113,
+    "nearest_node": 3763340810
+  },
+  {
+    "name": "Flyover Ramp",
+    "lat": 17.716262,
+    "lon": 83.28704,
+    "nearest_node": 10122951467
+  },
+  {
+    "name": "Bheemili Beach Road",
+    "lat": 17.894209,
+    "lon": 83.450737,
+    "nearest_node": 2665531720
+  },
+  {
+    "name": "Saubhagyarayapuram Village Road",
+    "lat": 17.826199,
+    "lon": 83.256709,
+    "nearest_node": 11370223745
+  },
+  {
+    "name": "Vizianagaram Main Road",
+    "lat": 17.981539,
+    "lon": 83.416602,
+    "nearest_node": 13182505269
+  },
+  {
+    "name": "Vizianagaram Bypass",
+    "lat": 18.061597,
+    "lon": 83.393392,
+    "nearest_node": 11490967977
+  },
+  {
+    "name": "Vizianagaram -Visakhapatnam Road",
+    "lat": 18.075909,
+    "lon": 83.387001,
+    "nearest_node": 8200426749
+  },
+  {
+    "name": "V T Agraharam Road",
+    "lat": 18.10358,
+    "lon": 83.393617,
+    "nearest_node": 8205254411
+  },
+  {
+    "name": "Bhogapuram Airport Approach Road",
+    "lat": 17.993658,
+    "lon": 83.471894,
+    "nearest_node": 14067657682
+  },
+  {
+    "name": "ASR International Airport Approach Road",
+    "lat": 17.993359,
+    "lon": 83.471674,
+    "nearest_node": 4012578851
+  },
+  {
+    "name": "Siva Sakthi Nagar Road",
+    "lat": 17.82334,
+    "lon": 83.360562,
+    "nearest_node": 4508998773
+  },
+  {
+    "name": "Komaddi 100 Feet Road",
+    "lat": 17.824314,
+    "lon": 83.356419,
+    "nearest_node": 11507998514
+  },
+  {
+    "name": "Carpenters Colony Road",
+    "lat": 17.825715,
+    "lon": 83.355153,
+    "nearest_node": 6950387032
+  },
+  {
+    "name": "( Tagarapuvalasa Under Pass Road ) Service Road",
+    "lat": 17.928747,
+    "lon": 83.423819,
+    "nearest_node": 2279622205
+  },
+  {
+    "name": "Dharmapuri Road",
+    "lat": 18.098373,
+    "lon": 83.409806,
+    "nearest_node": 8181797647
+  },
+  {
+    "name": "6 th Ln",
+    "lat": 18.095652,
+    "lon": 83.408765,
+    "nearest_node": 2632295151
+  },
+  {
+    "name": "Chintalavalsa - Ayinada Junction Road",
+    "lat": 18.053401,
+    "lon": 83.406379,
+    "nearest_node": 8190279432
+  },
+  {
+    "name": "Dharmapuri - Chintalavalasa Road",
+    "lat": 18.084206,
+    "lon": 83.411166,
+    "nearest_node": 8186105132
+  },
+  {
+    "name": "Vizianagaram - Mukkam Road",
+    "lat": 18.086935,
+    "lon": 83.411317,
+    "nearest_node": 8185936990
+  },
+  {
+    "name": "Dharmapuri - Pradeep Nagar Road",
+    "lat": 18.094344,
+    "lon": 83.393659,
+    "nearest_node": 8200975541
+  },
+  {
+    "name": "Pradeep Nagar - Thotapalem Road",
+    "lat": 18.097971,
+    "lon": 83.398046,
+    "nearest_node": 8205215851
+  },
+  {
+    "name": "Vizianagaram - Natavalasa Road",
+    "lat": 18.106606,
+    "lon": 83.420902,
+    "nearest_node": 8182557311
+  },
+  {
+    "name": "Gidijala - Kothavalasa Road",
+    "lat": 17.897125,
+    "lon": 83.251947,
+    "nearest_node": 11024167840
+  },
+  {
+    "name": "Vurukutavanipalem Village Road",
+    "lat": 17.90026,
+    "lon": 83.295063,
+    "nearest_node": 3926513106
+  },
+  {
+    "name": "Vizianagaram - Padmanabham - Sontyam Road",
+    "lat": 18.041154,
+    "lon": 83.350226,
+    "nearest_node": 4012581370
+  },
+  {
+    "name": "Anadapuram Road",
+    "lat": 17.918004,
+    "lon": 83.362735,
+    "nearest_node": 3926732255
+  },
+  {
+    "name": "Padrangi Road",
+    "lat": 17.96455,
+    "lon": 83.367154,
+    "nearest_node": 3926751557
+  },
+  {
+    "name": "Tunipalem Road",
+    "lat": 17.975958,
+    "lon": 83.304901,
+    "nearest_node": 10780972142
+  },
+  {
+    "name": "Amanam Road",
+    "lat": 17.96031,
+    "lon": 83.459739,
+    "nearest_node": 13105364659
+  },
+  {
+    "name": "Amtam Village Road",
+    "lat": 17.981672,
+    "lon": 83.480722,
+    "nearest_node": 13179901459
+  },
+  {
+    "name": "Maradapalem Village Road",
+    "lat": 17.981251,
+    "lon": 83.475821,
+    "nearest_node": 13179901448
+  },
+  {
+    "name": "Bheemunipatnam Bus Stand Road",
+    "lat": 17.892281,
+    "lon": 83.45337,
+    "nearest_node": 3993728680
+  },
+  {
+    "name": "Chintalavalasa - Mukkam Road",
+    "lat": 18.037826,
+    "lon": 83.433655,
+    "nearest_node": 12450991576
+  },
+  {
+    "name": "Vijayanandapuram - Lingannapeta Road",
+    "lat": 18.034859,
+    "lon": 83.373301,
+    "nearest_node": 5304405512
+  },
+  {
+    "name": "Narasapuram Village Road",
+    "lat": 18.02691,
+    "lon": 83.346687,
+    "nearest_node": 4012580555
+  },
+  {
+    "name": "Jaddetivalasa - Jami Road",
+    "lat": 18.041019,
+    "lon": 83.250159,
+    "nearest_node": 12236106684
+  },
+  {
+    "name": "Sasanapalle Road",
+    "lat": 18.081244,
+    "lon": 83.289796,
+    "nearest_node": 8186564659
+  },
+  {
+    "name": "Dharampuri - Pradeep Nagar Road",
+    "lat": 18.091166,
+    "lon": 83.41042,
+    "nearest_node": 8185981112
+  },
+  {
+    "name": "Marikavalasa Rd",
+    "lat": 17.823828,
+    "lon": 83.378365,
+    "nearest_node": 11438797341
+  },
+  {
+    "name": "YSR Nagar Road",
+    "lat": 17.829903,
+    "lon": 83.359424,
+    "nearest_node": 8182554875
+  },
+  {
+    "name": "main street road of JNURM white houses",
+    "lat": 17.841768,
+    "lon": 83.361446,
+    "nearest_node": 4796441234
+  },
+  {
+    "name": "Devimetta Road",
+    "lat": 17.845411,
+    "lon": 83.354191,
+    "nearest_node": 8166614970
+  },
+  {
+    "name": "Ozone Valley Boulevard",
+    "lat": 17.844417,
+    "lon": 83.352013,
+    "nearest_node": 8166614947
+  },
+  {
+    "name": "Yatapeta Village Road",
+    "lat": 17.876322,
+    "lon": 83.378569,
+    "nearest_node": 5297357893
+  },
+  {
+    "name": "Gudilova Village Road",
+    "lat": 17.884894,
+    "lon": 83.327864,
+    "nearest_node": 9958377811
+  },
+  {
+    "name": "Annavaram Road",
+    "lat": 17.934787,
+    "lon": 83.492611,
+    "nearest_node": 5304390970
+  },
+  {
+    "name": "Krishnapuram Village Road",
+    "lat": 17.983067,
+    "lon": 83.339243,
+    "nearest_node": 12310148932
+  },
+  {
+    "name": "Kommadi 100 Feet Rd",
+    "lat": 17.830757,
+    "lon": 83.338264,
+    "nearest_node": 8178595660
+  },
+  {
+    "name": "Ashtanga Avenue",
+    "lat": 17.832212,
+    "lon": 83.344568,
+    "nearest_node": 6965173505
+  },
+  {
+    "name": "Tilak Road",
+    "lat": 17.840106,
+    "lon": 83.343329,
+    "nearest_node": 8178555800
+  },
+  {
+    "name": "Sarika Village Road",
+    "lat": 18.079271,
+    "lon": 83.36205,
+    "nearest_node": 8189621057
+  },
+  {
+    "name": "Jami Road",
+    "lat": 18.063215,
+    "lon": 83.269899,
+    "nearest_node": 8186118629
+  },
+  {
+    "name": "Buddhist Archaeological Museum Road",
+    "lat": 17.821135,
+    "lon": 83.390812,
+    "nearest_node": 8186098492
+  },
+  {
+    "name": "Badukundapeta Village Road",
+    "lat": 18.057927,
+    "lon": 83.38723,
+    "nearest_node": 10969584704
+  },
+  {
+    "name": "Kottavalasa Village Road",
+    "lat": 17.884963,
+    "lon": 83.394536,
+    "nearest_node": 8906616954
+  },
+  {
+    "name": "Yerravanipalem Road",
+    "lat": 17.89069,
+    "lon": 83.260563,
+    "nearest_node": 11024167784
+  },
+  {
+    "name": "Anakapalli -  Visakhapatnam - Anandapuram MAnakapalli - Visakhapatnam - Anandapuram Main Road - Old NH16 Road ain Road",
+    "lat": 17.893772,
+    "lon": 83.377393,
+    "nearest_node": 9960782720
+  },
+  {
+    "name": "Anandapuram Roundabout - Old NH16 Road",
+    "lat": 17.894744,
+    "lon": 83.377482,
+    "nearest_node": 9960782749
+  },
+  {
+    "name": "Vemulavalasa Main Road",
+    "lat": 17.895046,
+    "lon": 83.378505,
+    "nearest_node": 9960782756
+  },
+  {
+    "name": "Bus Stop Road",
+    "lat": 17.891188,
+    "lon": 83.378013,
+    "nearest_node": 9960782791
+  },
+  {
+    "name": "Kallivanipalem Village Road",
+    "lat": 17.873044,
+    "lon": 83.377196,
+    "nearest_node": 9964089334
+  },
+  {
+    "name": "Kapulupada Boulevard",
+    "lat": 17.839226,
+    "lon": 83.396966,
+    "nearest_node": 9971239384
+  },
+  {
+    "name": "Thotlakonda Road , Thotlakonda Buddhist Monastery",
+    "lat": 17.824869,
+    "lon": 83.408418,
+    "nearest_node": 9971262912
+  },
+  {
+    "name": "Tunipalam Road",
+    "lat": 17.983915,
+    "lon": 83.309246,
+    "nearest_node": 10780945739
+  },
+  {
+    "name": "Ramayogi Agraharam Road",
+    "lat": 17.866668,
+    "lon": 83.403134,
+    "nearest_node": 11522788145
+  },
+  {
+    "name": "Sunkarapeta  Village Road",
+    "lat": 18.003932,
+    "lon": 83.369715,
+    "nearest_node": 11615124490
+  },
+  {
+    "name": "Bodametlapalem Village Road",
+    "lat": 18.0101,
+    "lon": 83.411363,
+    "nearest_node": 11615124673
+  },
+  {
+    "name": "Bellam Village Road",
+    "lat": 18.03532,
+    "lon": 83.441153,
+    "nearest_node": 12450991598
+  },
+  {
+    "name": "AP Model School  Road",
+    "lat": 18.013395,
+    "lon": 83.45073,
+    "nearest_node": 13703021579
+  },
+  {
+    "name": "AP Model Schhol Road",
+    "lat": 18.021628,
+    "lon": 83.485106,
+    "nearest_node": 13703047759
+  },
+  {
+    "name": "AP Model School Road",
+    "lat": 18.321117,
+    "lon": 83.344127,
+    "nearest_node": 13703058276
+  },
+  {
+    "name": "R T C Complex Road",
+    "lat": 18.107786,
+    "lon": 83.398917,
+    "nearest_node": 8206675912
+  },
+  {
+    "name": "100 Feet Ring Road,maneesha kandala",
+    "lat": 18.107349,
+    "lon": 83.419917,
+    "nearest_node": 1597359748
+  },
+  {
+    "name": "100 feet Ring Road",
+    "lat": 18.103685,
+    "lon": 83.408665,
+    "nearest_node": 8182290169
+  },
+  {
+    "name": "Ashok Bungalow Road",
+    "lat": 18.106982,
+    "lon": 83.394606,
+    "nearest_node": 9792476734
+  },
+  {
+    "name": "Ettu Bridge Road",
+    "lat": 18.106673,
+    "lon": 83.395397,
+    "nearest_node": 13175255580
+  },
+  {
+    "name": "R and B Guest House Road",
+    "lat": 18.111203,
+    "lon": 83.38851,
+    "nearest_node": 13175261506
+  },
+  {
+    "name": "Dasannapeta Rythu Bazar Road",
+    "lat": 18.109888,
+    "lon": 83.41943,
+    "nearest_node": 8182455408
+  },
+  {
+    "name": "Telephone Exchange road",
+    "lat": 18.112955,
+    "lon": 83.409877,
+    "nearest_node": 3987388689
+  },
+  {
+    "name": "SVC theatre Road",
+    "lat": 18.109072,
+    "lon": 83.411962,
+    "nearest_node": 3200922549
+  },
+  {
+    "name": "kota - 3 lamps road",
+    "lat": 18.109212,
+    "lon": 83.412117,
+    "nearest_node": 3200922549
+  },
+  {
+    "name": "Fort Road",
+    "lat": 18.110876,
+    "lon": 83.412647,
+    "nearest_node": 1597359840
+  },
+  {
+    "name": "Gumchi Road",
+    "lat": 18.111309,
+    "lon": 83.413566,
+    "nearest_node": 1597359852
+  },
+  {
+    "name": "Ayya Koneru Road",
+    "lat": 18.111076,
+    "lon": 83.416076,
+    "nearest_node": 8182409972
+  },
+  {
+    "name": "kota junction",
+    "lat": 18.111573,
+    "lon": 83.41274,
+    "nearest_node": 3987388639
+  },
+  {
+    "name": "fort Road",
+    "lat": 18.111342,
+    "lon": 83.412757,
+    "nearest_node": 3987388621
+  },
+  {
+    "name": "Fort - 3 Lamps Road",
+    "lat": 18.113646,
+    "lon": 83.413098,
+    "nearest_node": 1597359907
+  },
+  {
+    "name": "Gurujada Apparao road",
+    "lat": 18.112833,
+    "lon": 83.409932,
+    "nearest_node": 3987388683
+  },
+  {
+    "name": "M G Road",
+    "lat": 18.115782,
+    "lon": 83.410317,
+    "nearest_node": 8193052264
+  },
+  {
+    "name": "3 Lamps - Kothapet Road",
+    "lat": 18.118517,
+    "lon": 83.414998,
+    "nearest_node": 8182377489
+  },
+  {
+    "name": "Domala Mandiram Road",
+    "lat": 18.113961,
+    "lon": 83.409006,
+    "nearest_node": 1597359913
+  },
+  {
+    "name": "kurella vari street",
+    "lat": 18.124935,
+    "lon": 83.413494,
+    "nearest_node": 8201288992
+  },
+  {
+    "name": "M R College Road",
+    "lat": 18.112934,
+    "lon": 83.409982,
+    "nearest_node": 3987388683
+  },
+  {
+    "name": "Vizianagaram - Palakonda Road",
+    "lat": 18.156666,
+    "lon": 83.447412,
+    "nearest_node": 8201437962
+  },
+  {
+    "name": "Goods Shed Road",
+    "lat": 18.116721,
+    "lon": 83.391139,
+    "nearest_node": 8204974246
+  },
+  {
+    "name": "Collectorate Road",
+    "lat": 18.11658,
+    "lon": 83.389104,
+    "nearest_node": 8205396973
+  },
+  {
+    "name": "NCS Theatre Road",
+    "lat": 18.117015,
+    "lon": 83.401283,
+    "nearest_node": 10020676671
+  },
+  {
+    "name": "Kanyaka Parameswari Temple Road",
+    "lat": 18.116984,
+    "lon": 83.401487,
+    "nearest_node": 1597360518
+  },
+  {
+    "name": "Kotha Agraharam - Gajula Rega Road",
+    "lat": 18.118473,
+    "lon": 83.400631,
+    "nearest_node": 2633362202
+  },
+  {
+    "name": "Kamma Street",
+    "lat": 18.118447,
+    "lon": 83.411096,
+    "nearest_node": 1597360642
+  },
+  {
+    "name": "New Poorna Road",
+    "lat": 18.116821,
+    "lon": 83.410775,
+    "nearest_node": 8181660956
+  },
+  {
+    "name": "Kanapaka Road",
+    "lat": 18.123346,
+    "lon": 83.38787,
+    "nearest_node": 8205552343
+  },
+  {
+    "name": "Kurella Vari Street",
+    "lat": 18.122813,
+    "lon": 83.413173,
+    "nearest_node": 3608742207
+  },
+  {
+    "name": "Gajula Rega Road",
+    "lat": 18.12844,
+    "lon": 83.400207,
+    "nearest_node": 8205718560
+  },
+  {
+    "name": "Vizianagaram - Parvathipuram Road",
+    "lat": 18.149413,
+    "lon": 83.388735,
+    "nearest_node": 8193398517
+  },
+  {
+    "name": "Nellimerla - Ranasthalam Road",
+    "lat": 18.157215,
+    "lon": 83.45324,
+    "nearest_node": 8204211847
+  },
+  {
+    "name": "Nelivada - Keratam Road",
+    "lat": 18.200476,
+    "lon": 83.375724,
+    "nearest_node": 4012585165
+  },
+  {
+    "name": "Billalavalasa Village Road",
+    "lat": 18.216658,
+    "lon": 83.380621,
+    "nearest_node": 8169251105
+  },
+  {
+    "name": "Oruganti vari street",
+    "lat": 18.112215,
+    "lon": 83.416565,
+    "nearest_node": 2632301274
+  },
+  {
+    "name": "Kotla Madappa Street",
+    "lat": 18.113762,
+    "lon": 83.41582,
+    "nearest_node": 10094991826
+  },
+  {
+    "name": "Gumchi - Shiparamam Road",
+    "lat": 18.11513,
+    "lon": 83.419474,
+    "nearest_node": 8182452815
+  },
+  {
+    "name": "Old Bus Stand Road",
+    "lat": 18.119964,
+    "lon": 83.410578,
+    "nearest_node": 2514040582
+  },
+  {
+    "name": "Putchala Street",
+    "lat": 18.121607,
+    "lon": 83.410605,
+    "nearest_node": 8181660945
+  },
+  {
+    "name": "Mandapam Road",
+    "lat": 18.122867,
+    "lon": 83.412635,
+    "nearest_node": 3608742207
+  },
+  {
+    "name": "Gumchi - P S R Colony Road",
+    "lat": 18.104509,
+    "lon": 83.414703,
+    "nearest_node": 2632295194
+  },
+  {
+    "name": "P S R Colony Main Road",
+    "lat": 18.103821,
+    "lon": 83.414767,
+    "nearest_node": 8182342909
+  },
+  {
+    "name": "Lanka Veedhi Road",
+    "lat": 18.106231,
+    "lon": 83.413497,
+    "nearest_node": 4463994030
+  },
+  {
+    "name": "Stadium Road",
+    "lat": 18.105379,
+    "lon": 83.409937,
+    "nearest_node": 8182290198
+  },
+  {
+    "name": "R T C Complex - Thotapalem Road",
+    "lat": 18.103983,
+    "lon": 83.400547,
+    "nearest_node": 2632331163
+  },
+  {
+    "name": "Vaishnava Street",
+    "lat": 18.119629,
+    "lon": 83.404372,
+    "nearest_node": 8205418797
+  },
+  {
+    "name": "Ulli Street",
+    "lat": 18.118434,
+    "lon": 83.407964,
+    "nearest_node": 8205905597
+  },
+  {
+    "name": "Buchanna Koneru Road",
+    "lat": 18.120166,
+    "lon": 83.404635,
+    "nearest_node": 2633362136
+  },
+  {
+    "name": "Prince Wallace Market Road",
+    "lat": 18.115941,
+    "lon": 83.408864,
+    "nearest_node": 9651673003
+  },
+  {
+    "name": "Chinna Street",
+    "lat": 18.117415,
+    "lon": 83.404019,
+    "nearest_node": 8206650736
+  },
+  {
+    "name": "Goudu Street",
+    "lat": 18.120127,
+    "lon": 83.408762,
+    "nearest_node": 8201502307
+  },
+  {
+    "name": "New Poorna - Clock Tower Road",
+    "lat": 18.116831,
+    "lon": 83.410351,
+    "nearest_node": 8181660956
+  },
+  {
+    "name": "Addepalli vari Street",
+    "lat": 18.120992,
+    "lon": 83.413029,
+    "nearest_node": 8200614295
+  },
+  {
+    "name": "Lower Tank Bund Road",
+    "lat": 18.108425,
+    "lon": 83.401734,
+    "nearest_node": 8195911996
+  },
+  {
+    "name": "Upper Tank Bund Road",
+    "lat": 18.114221,
+    "lon": 83.408744,
+    "nearest_node": 8181737893
+  },
+  {
+    "name": "Garbham - Garividi Road",
+    "lat": 18.347664,
+    "lon": 83.472212,
+    "nearest_node": 6725971132
+  },
+  {
+    "name": "Komatipalli - Garbham Road",
+    "lat": 18.371868,
+    "lon": 83.362375,
+    "nearest_node": 11947067110
+  },
+  {
+    "name": "M R Government Hospital Road",
+    "lat": 18.109909,
+    "lon": 83.388158,
+    "nearest_node": 8205703995
+  },
+  {
+    "name": "Ayyanna Peta Road",
+    "lat": 18.109279,
+    "lon": 83.382101,
+    "nearest_node": 6758900258
+  },
+  {
+    "name": "Rythu Bazar Road",
+    "lat": 18.108578,
+    "lon": 83.389783,
+    "nearest_node": 8205704001
+  },
+  {
+    "name": "Balaji Textile Market Road",
+    "lat": 18.118171,
+    "lon": 83.391076,
+    "nearest_node": 8206612441
+  },
+  {
+    "name": "Vizianagaram - S Kota Road",
+    "lat": 18.155419,
+    "lon": 83.266695,
+    "nearest_node": 8187140187
+  },
+  {
+    "name": "Budathanapalli - Kindam Agraharam Road",
+    "lat": 18.209903,
+    "lon": 83.312299,
+    "nearest_node": 4012585304
+  },
+  {
+    "name": "Ashok Nagar Road",
+    "lat": 18.117681,
+    "lon": 83.416783,
+    "nearest_node": 8182377482
+  },
+  {
+    "name": "Phool Bagh Road",
+    "lat": 18.132897,
+    "lon": 83.427306,
+    "nearest_node": 8201050325
+  },
+  {
+    "name": "Phool Bagh Colony Road",
+    "lat": 18.125872,
+    "lon": 83.425801,
+    "nearest_node": 8203995952
+  },
+  {
+    "name": "Lakshmi Ganapathi Colony Lane 3",
+    "lat": 18.126865,
+    "lon": 83.422238,
+    "nearest_node": 8201096295
+  },
+  {
+    "name": "Polytechnic College Road",
+    "lat": 18.126119,
+    "lon": 83.429002,
+    "nearest_node": 8201606218
+  },
+  {
+    "name": "Hukum peta Road",
+    "lat": 18.123937,
+    "lon": 83.412693,
+    "nearest_node": 6002329853
+  },
+  {
+    "name": "Slipisomarajupeta Village Road",
+    "lat": 18.194621,
+    "lon": 83.47196,
+    "nearest_node": 6562302908
+  },
+  {
+    "name": "Keratam Village Road",
+    "lat": 18.213918,
+    "lon": 83.396486,
+    "nearest_node": 6796308962
+  },
+  {
+    "name": "Konda Velagada Road",
+    "lat": 18.151812,
+    "lon": 83.413972,
+    "nearest_node": 8200454225
+  },
+  {
+    "name": "Y S R Nagar Main Road",
+    "lat": 18.135804,
+    "lon": 83.419761,
+    "nearest_node": 8200795616
+  },
+  {
+    "name": "Venugopala Puram DIET Road",
+    "lat": 18.150451,
+    "lon": 83.443258,
+    "nearest_node": 8204836880
+  },
+  {
+    "name": "Gajapathinagaram - Andra Road",
+    "lat": 18.303416,
+    "lon": 83.276394,
+    "nearest_node": 6827360929
+  },
+  {
+    "name": "Collectorate - Gantyada Road",
+    "lat": 18.121262,
+    "lon": 83.376427,
+    "nearest_node": 8182407107
+  },
+  {
+    "name": "Signature Bridge",
+    "lat": 18.106982,
+    "lon": 83.394606,
+    "nearest_node": 9792476734
+  },
+  {
+    "name": "SVC Theatre Road",
+    "lat": 18.109064,
+    "lon": 83.411508,
+    "nearest_node": 7403406625
+  },
+  {
+    "name": "S V N Nagar Main Road",
+    "lat": 18.100285,
+    "lon": 83.415901,
+    "nearest_node": 7244139485
+  },
+  {
+    "name": "Dwarapudi Road",
+    "lat": 18.132463,
+    "lon": 83.38297,
+    "nearest_node": 8182635168
+  },
+  {
+    "name": "Park Gate Road",
+    "lat": 18.119386,
+    "lon": 83.412428,
+    "nearest_node": 8201392043
+  },
+  {
+    "name": "Dasanna Peta Main Road",
+    "lat": 18.109366,
+    "lon": 83.421007,
+    "nearest_node": 8182290214
+  },
+  {
+    "name": "Gunupuru peta - Rellivalasa Road",
+    "lat": 18.115586,
+    "lon": 83.483992,
+    "nearest_node": 8184130147
+  },
+  {
+    "name": "Saripalli Village Road",
+    "lat": 18.130871,
+    "lon": 83.482021,
+    "nearest_node": 8196270961
+  },
+  {
+    "name": "Way to buddhist ruins",
+    "lat": 18.172002,
+    "lon": 83.47973,
+    "nearest_node": 8186225404
+  },
+  {
+    "name": "Gunkalam Main Road",
+    "lat": 18.148324,
+    "lon": 83.348593,
+    "nearest_node": 10969703500
+  },
+  {
+    "name": "Ice Factory Road,maneesha kandala",
+    "lat": 18.104749,
+    "lon": 83.409632,
+    "nearest_node": 2632301265
+  },
+  {
+    "name": "Saripalli Industrial Area Road",
+    "lat": 18.138616,
+    "lon": 83.434718,
+    "nearest_node": 8196084816
+  },
+  {
+    "name": "Raja street",
+    "lat": 18.130871,
+    "lon": 83.482021,
+    "nearest_node": 8196270961
+  },
+  {
+    "name": "Lankapatnam Main Road",
+    "lat": 18.124933,
+    "lon": 83.410623,
+    "nearest_node": 8201498954
+  },
+  {
+    "name": "Vizianagaram - Nellimarla Road",
+    "lat": 18.141334,
+    "lon": 83.435397,
+    "nearest_node": 8204796899
+  },
+  {
+    "name": "Tankbund road",
+    "lat": 18.11019,
+    "lon": 83.408044,
+    "nearest_node": 8205722253
+  },
+  {
+    "name": "Vinayak Nagar",
+    "lat": 18.104522,
+    "lon": 83.407467,
+    "nearest_node": 3892293133
+  },
+  {
+    "name": "Konisa Village Road",
+    "lat": 18.293285,
+    "lon": 83.294815,
+    "nearest_node": 11618991002
+  },
+  {
+    "name": "Vonija Village Road",
+    "lat": 18.317445,
+    "lon": 83.242197,
+    "nearest_node": 11669593326
+  },
+  {
+    "name": "Railway Station Road",
+    "lat": 18.114848,
+    "lon": 83.397527,
+    "nearest_node": 8204974236
+  },
+  {
+    "name": "Kannam Village Road",
+    "lat": 18.335755,
+    "lon": 83.398224,
+    "nearest_node": 12408911216
+  },
+  {
+    "name": "NH 16 Service Road",
+    "lat": 18.031615,
+    "lon": 83.500525,
+    "nearest_node": 2279293803
+  },
+  {
+    "name": "Konada Road",
+    "lat": 18.075164,
+    "lon": 83.542657,
+    "nearest_node": 11069867846
+  },
+  {
+    "name": "Thippalavalasa Road",
+    "lat": 18.031141,
+    "lon": 83.587077,
+    "nearest_node": 3991038226
+  },
+  {
+    "name": "Barripeta Road",
+    "lat": 18.054866,
+    "lon": 83.625318,
+    "nearest_node": 3991038866
+  },
+  {
+    "name": "Pusapatirega Main Road",
+    "lat": 18.090813,
+    "lon": 83.546852,
+    "nearest_node": 11496184359
+  },
+  {
+    "name": "Income Tax Office Road",
+    "lat": 17.715657,
+    "lon": 83.300716,
+    "nearest_node": 1590904251
+  },
+  {
+    "name": "NRI Hospital Road",
+    "lat": 17.738601,
+    "lon": 83.308023,
+    "nearest_node": 3760159768
+  },
+  {
+    "name": "Hotel supreme road",
+    "lat": 17.70709,
+    "lon": 83.309756,
+    "nearest_node": 3759842059
+  },
+  {
+    "name": "Ramalayam Road",
+    "lat": 17.730786,
+    "lon": 83.290478,
+    "nearest_node": 7800838748
+  },
+  {
+    "name": "Patnaik Street",
+    "lat": 17.733682,
+    "lon": 83.291878,
+    "nearest_node": 6232058372
+  },
+  {
+    "name": "way to Station road",
+    "lat": 17.728135,
+    "lon": 83.301892,
+    "nearest_node": 1590904397
+  },
+  {
+    "name": "4 th Lane Dwaraka nagar",
+    "lat": 17.728256,
+    "lon": 83.302535,
+    "nearest_node": 8209421928
+  },
+  {
+    "name": "Abid Nagar Rd",
+    "lat": 17.73679,
+    "lon": 83.297646,
+    "nearest_node": 1587503048
+  },
+  {
+    "name": "street road",
+    "lat": 17.735762,
+    "lon": 83.305145,
+    "nearest_node": 8209052668
+  },
+  {
+    "name": "Madhura nagar road",
+    "lat": 17.732374,
+    "lon": 83.305135,
+    "nearest_node": 1590431445
+  },
+  {
+    "name": "seethampeta road",
+    "lat": 17.733708,
+    "lon": 83.308718,
+    "nearest_node": 1590431473
+  },
+  {
+    "name": "Thatichetlapalem Bazaar Road",
+    "lat": 17.734922,
+    "lon": 83.288644,
+    "nearest_node": 7800771080
+  },
+  {
+    "name": "shanthipuram street road",
+    "lat": 17.737251,
+    "lon": 83.3053,
+    "nearest_node": 4896639251
+  },
+  {
+    "name": "Shanthipuram Road",
+    "lat": 17.736204,
+    "lon": 83.306142,
+    "nearest_node": 4896639256
+  },
+  {
+    "name": "Santhipuram Road",
+    "lat": 17.736576,
+    "lon": 83.302869,
+    "nearest_node": 1590431579
+  },
+  {
+    "name": "way to NH16",
+    "lat": 17.736589,
+    "lon": 83.305744,
+    "nearest_node": 1590431586
+  },
+  {
+    "name": "3rd Lane Dwaraka Nagar",
+    "lat": 17.72775,
+    "lon": 83.30261,
+    "nearest_node": 8209421931
+  },
+  {
+    "name": "5 th Lane Dwaraka nagar",
+    "lat": 17.728701,
+    "lon": 83.304342,
+    "nearest_node": 8226893322
+  },
+  {
+    "name": "6 th Lane Dwaraka nagar",
+    "lat": 17.729195,
+    "lon": 83.305165,
+    "nearest_node": 1590904428
+  },
+  {
+    "name": "6 th Lane",
+    "lat": 17.729381,
+    "lon": 83.303206,
+    "nearest_node": 1590904434
+  },
+  {
+    "name": "Siripuram Park Lane",
+    "lat": 17.723818,
+    "lon": 83.317166,
+    "nearest_node": 1815800576
+  },
+  {
+    "name": "AU Down road",
+    "lat": 17.720406,
+    "lon": 83.327954,
+    "nearest_node": 2636175800
+  },
+  {
+    "name": "Fourth Cross",
+    "lat": 17.720321,
+    "lon": 83.330715,
+    "nearest_node": 6947081996
+  },
+  {
+    "name": "Southern Extension",
+    "lat": 17.719438,
+    "lon": 83.330397,
+    "nearest_node": 2636175853
+  },
+  {
+    "name": "Second Cross",
+    "lat": 17.719438,
+    "lon": 83.330397,
+    "nearest_node": 2636175853
+  },
+  {
+    "name": "Central Main",
+    "lat": 17.718922,
+    "lon": 83.331334,
+    "nearest_node": 2843826137
+  },
+  {
+    "name": "Ladies hostel road",
+    "lat": 17.709287,
+    "lon": 83.312727,
+    "nearest_node": 3759859113
+  },
+  {
+    "name": "Saileswar sen marg",
+    "lat": 17.709261,
+    "lon": 83.313941,
+    "nearest_node": 3759859122
+  },
+  {
+    "name": "First Cross",
+    "lat": 17.719068,
+    "lon": 83.332651,
+    "nearest_node": 3985888914
+  },
+  {
+    "name": "peethala veedhi 3",
+    "lat": 17.724684,
+    "lon": 83.334,
+    "nearest_node": 4050130869
+  },
+  {
+    "name": "Ammavari Street",
+    "lat": 17.725186,
+    "lon": 83.333968,
+    "nearest_node": 8189794701
+  },
+  {
+    "name": "Kranthi Nagar 30 Feet Road",
+    "lat": 17.735025,
+    "lon": 83.314803,
+    "nearest_node": 8208196541
+  },
+  {
+    "name": "Chikoti garden road",
+    "lat": 17.709823,
+    "lon": 83.314059,
+    "nearest_node": 3759859122
+  },
+  {
+    "name": "KGH In-Gate",
+    "lat": 17.708234,
+    "lon": 83.306757,
+    "nearest_node": 6953273080
+  },
+  {
+    "name": "Prakashraopeta Lane-2",
+    "lat": 17.713573,
+    "lon": 83.304086,
+    "nearest_node": 6372120529
+  },
+  {
+    "name": "Prakashraopeta Lane-1",
+    "lat": 17.713836,
+    "lon": 83.304272,
+    "nearest_node": 3759895616
+  },
+  {
+    "name": "Hanuman Temple Road",
+    "lat": 17.735619,
+    "lon": 83.289046,
+    "nearest_node": 8211814562
+  },
+  {
+    "name": "1 st Lane Dwaraka nagar",
+    "lat": 17.7258,
+    "lon": 83.305542,
+    "nearest_node": 8209523128
+  },
+  {
+    "name": "road for 3 rd lane to 4 th lane",
+    "lat": 17.727816,
+    "lon": 83.305019,
+    "nearest_node": 3762136404
+  },
+  {
+    "name": "Third Cross",
+    "lat": 17.721607,
+    "lon": 83.33318,
+    "nearest_node": 2843826150
+  },
+  {
+    "name": "Kona Vaari Street",
+    "lat": 17.725278,
+    "lon": 83.332678,
+    "nearest_node": 4301500565
+  },
+  {
+    "name": "peethala veedhi 1",
+    "lat": 17.723735,
+    "lon": 83.334419,
+    "nearest_node": 8189794684
+  },
+  {
+    "name": "APSRTC RK Beach City Bus Stop Inner Road",
+    "lat": 17.711484,
+    "lon": 83.318191,
+    "nearest_node": 6318324506
+  },
+  {
+    "name": "pragathi complex",
+    "lat": 17.714377,
+    "lon": 83.293772,
+    "nearest_node": 8201384328
+  },
+  {
+    "name": "Visakhapatnam City Development Authority Road",
+    "lat": 17.721452,
+    "lon": 83.318593,
+    "nearest_node": 8212020618
+  },
+  {
+    "name": "Narasimha Nagar",
+    "lat": 17.748282,
+    "lon": 83.25641,
+    "nearest_node": 6836148951
+  },
+  {
+    "name": "Maharani Street",
+    "lat": 17.740749,
+    "lon": 83.254356,
+    "nearest_node": 5308092870
+  },
+  {
+    "name": "Marripalem Station Road",
+    "lat": 17.737346,
+    "lon": 83.251502,
+    "nearest_node": 13179825640
+  },
+  {
+    "name": "Road Number 2",
+    "lat": 17.716361,
+    "lon": 83.195608,
+    "nearest_node": 1133871406
+  },
+  {
+    "name": "Malkapuram- Prakash Nagar Road",
+    "lat": 17.687968,
+    "lon": 83.24472,
+    "nearest_node": 5987878729
+  },
+  {
+    "name": "I.H.Colony Road",
+    "lat": 17.68714,
+    "lon": 83.241219,
+    "nearest_node": 9800975286
+  },
+  {
+    "name": "1st STREET",
+    "lat": 17.685205,
+    "lon": 83.216655,
+    "nearest_node": 5273544810
+  },
+  {
+    "name": "Nayudori Street",
+    "lat": 17.680392,
+    "lon": 83.19763,
+    "nearest_node": 9406756990
+  },
+  {
+    "name": "RK Hospital entrance road",
+    "lat": 17.683019,
+    "lon": 83.197435,
+    "nearest_node": 9406756817
+  },
+  {
+    "name": "main street road",
+    "lat": 17.838076,
+    "lon": 83.362095,
+    "nearest_node": 4796441125
+  },
+  {
+    "name": "Lane No VJ-11",
+    "lat": 17.826189,
+    "lon": 83.344475,
+    "nearest_node": 8182382084
+  },
+  {
+    "name": "Lane No VJ-4",
+    "lat": 17.824878,
+    "lon": 83.346922,
+    "nearest_node": 5293259359
+  },
+  {
+    "name": "Kala Nagar Road",
+    "lat": 17.823507,
+    "lon": 83.351228,
+    "nearest_node": 5293355239
+  },
+  {
+    "name": "Lane No VJ-3A",
+    "lat": 17.822876,
+    "lon": 83.346719,
+    "nearest_node": 8182412651
+  },
+  {
+    "name": "Swami Vivekanand Road",
+    "lat": 17.822814,
+    "lon": 83.351826,
+    "nearest_node": 5293256920
+  },
+  {
+    "name": "Javahar Navodaya Vidyalaya Rd",
+    "lat": 17.827072,
+    "lon": 83.342534,
+    "nearest_node": 8182315610
+  },
+  {
+    "name": "Revallapalem Street No. 108",
+    "lat": 17.817241,
+    "lon": 83.352687,
+    "nearest_node": 6836135275
+  },
+  {
+    "name": "Revallpalem Street No 91",
+    "lat": 17.818044,
+    "lon": 83.350629,
+    "nearest_node": 6956263469
+  },
+  {
+    "name": "Revallapalem Road",
+    "lat": 17.818716,
+    "lon": 83.348076,
+    "nearest_node": 5293251179
+  },
+  {
+    "name": "APSWR Road",
+    "lat": 17.820169,
+    "lon": 83.347985,
+    "nearest_node": 5293251170
+  },
+  {
+    "name": "Ashta Lakshmi Temple Dr",
+    "lat": 17.821393,
+    "lon": 83.34673,
+    "nearest_node": 6953024375
+  },
+  {
+    "name": "Revallapalem Street No 9",
+    "lat": 17.82056,
+    "lon": 83.346284,
+    "nearest_node": 6953024368
+  },
+  {
+    "name": "Revallpalem Street No 12",
+    "lat": 17.819334,
+    "lon": 83.347435,
+    "nearest_node": 5293251176
+  },
+  {
+    "name": "Revallpalem Street No 50",
+    "lat": 17.819259,
+    "lon": 83.348636,
+    "nearest_node": 7836247577
+  },
+  {
+    "name": "Revallapalem Street No. 1",
+    "lat": 17.819168,
+    "lon": 83.347578,
+    "nearest_node": 7836247565
+  },
+  {
+    "name": "Revallapalem Street No 10",
+    "lat": 17.818765,
+    "lon": 83.347405,
+    "nearest_node": 7836247570
+  },
+  {
+    "name": "Revallpalem Street No. 20",
+    "lat": 17.818487,
+    "lon": 83.347544,
+    "nearest_node": 7836247568
+  },
+  {
+    "name": "swami vivekanda road",
+    "lat": 17.82182,
+    "lon": 83.349343,
+    "nearest_node": 8182423052
+  },
+  {
+    "name": "Lane No VJ-3B",
+    "lat": 17.824793,
+    "lon": 83.34718,
+    "nearest_node": 5293259359
+  },
+  {
+    "name": "Lane No VJ-6B",
+    "lat": 17.82508,
+    "lon": 83.346505,
+    "nearest_node": 5293259358
+  },
+  {
+    "name": "Road No SD-9",
+    "lat": 17.827593,
+    "lon": 83.359905,
+    "nearest_node": 8182594568
+  },
+  {
+    "name": "Srinivasa Nagar Road",
+    "lat": 17.826771,
+    "lon": 83.358959,
+    "nearest_node": 8182594572
+  },
+  {
+    "name": "haritha road no2",
+    "lat": 17.817955,
+    "lon": 83.383161,
+    "nearest_node": 5493075057
+  },
+  {
+    "name": "GD Mansion Road",
+    "lat": 17.827808,
+    "lon": 83.360078,
+    "nearest_node": 8182594574
+  },
+  {
+    "name": "Road No SD-8",
+    "lat": 17.827229,
+    "lon": 83.359789,
+    "nearest_node": 8182594568
+  },
+  {
+    "name": "Road No SD-2",
+    "lat": 17.825976,
+    "lon": 83.35843,
+    "nearest_node": 6836242341
+  },
+  {
+    "name": "Road No SD-1",
+    "lat": 17.826288,
+    "lon": 83.357877,
+    "nearest_node": 6836242342
+  },
+  {
+    "name": "Road No SD-4",
+    "lat": 17.826389,
+    "lon": 83.358656,
+    "nearest_node": 6836242356
+  },
+  {
+    "name": "Road No SD-7",
+    "lat": 17.82608,
+    "lon": 83.35934,
+    "nearest_node": 8182580663
+  },
+  {
+    "name": "Road No SD-3",
+    "lat": 17.827346,
+    "lon": 83.359075,
+    "nearest_node": 8182594568
+  },
+  {
+    "name": "Park View Ave",
+    "lat": 17.826326,
+    "lon": 83.359739,
+    "nearest_node": 6836242343
+  },
+  {
+    "name": "GITAM University Main Road",
+    "lat": 17.781771,
+    "lon": 83.378424,
+    "nearest_node": 8024690728
+  },
+  {
+    "name": "Jose Avenue",
+    "lat": 17.82056,
+    "lon": 83.346284,
+    "nearest_node": 6953024368
+  },
+  {
+    "name": "Ashta Lakshmi Backyard",
+    "lat": 17.820965,
+    "lon": 83.346734,
+    "nearest_node": 6953024368
+  },
+  {
+    "name": "Reavallapalem Street No 16",
+    "lat": 17.820283,
+    "lon": 83.347009,
+    "nearest_node": 6953024377
+  },
+  {
+    "name": "Revallaplem Street No 90-North",
+    "lat": 17.817595,
+    "lon": 83.349352,
+    "nearest_node": 6956263470
+  },
+  {
+    "name": "Bhakta Ramadasu Road",
+    "lat": 17.82925,
+    "lon": 83.34359,
+    "nearest_node": 8182463224
+  },
+  {
+    "name": "60Feet VUDA Road",
+    "lat": 17.819539,
+    "lon": 83.381156,
+    "nearest_node": 7834036733
+  },
+  {
+    "name": "Tanvi Parkway",
+    "lat": 17.819285,
+    "lon": 83.38062,
+    "nearest_node": 7824312055
+  },
+  {
+    "name": "Road No 1",
+    "lat": 17.818656,
+    "lon": 83.381259,
+    "nearest_node": 7824312050
+  },
+  {
+    "name": "Lane No 45",
+    "lat": 17.820409,
+    "lon": 83.381133,
+    "nearest_node": 7834036732
+  },
+  {
+    "name": "VUDA 40Feet Courtyard",
+    "lat": 17.821313,
+    "lon": 83.382452,
+    "nearest_node": 7824312058
+  },
+  {
+    "name": "Road No 63",
+    "lat": 17.820998,
+    "lon": 83.381991,
+    "nearest_node": 7824312060
+  },
+  {
+    "name": "Road No 27",
+    "lat": 17.819795,
+    "lon": 83.380446,
+    "nearest_node": 7834036734
+  },
+  {
+    "name": "Road No 36",
+    "lat": 17.820196,
+    "lon": 83.380527,
+    "nearest_node": 7834036735
+  },
+  {
+    "name": "Road No 56",
+    "lat": 17.82093,
+    "lon": 83.380768,
+    "nearest_node": 7834036738
+  },
+  {
+    "name": "Road No 72",
+    "lat": 17.821845,
+    "lon": 83.380935,
+    "nearest_node": 7834036739
+  },
+  {
+    "name": "SriRam Court",
+    "lat": 17.819705,
+    "lon": 83.347975,
+    "nearest_node": 7836247554
+  },
+  {
+    "name": "SriRam Lane",
+    "lat": 17.819805,
+    "lon": 83.347235,
+    "nearest_node": 7836292321
+  },
+  {
+    "name": "Gurukulam Street",
+    "lat": 17.834536,
+    "lon": 83.355433,
+    "nearest_node": 8183189518
+  },
+  {
+    "name": "Lane No VJ-1",
+    "lat": 17.825235,
+    "lon": 83.348804,
+    "nearest_node": 8182378044
+  },
+  {
+    "name": "Lane No VJ-2B",
+    "lat": 17.823844,
+    "lon": 83.347659,
+    "nearest_node": 8182423042
+  },
+  {
+    "name": "Revallpalem Street No 66",
+    "lat": 17.818385,
+    "lon": 83.35053,
+    "nearest_node": 8169401764
+  },
+  {
+    "name": "Lane No VJ-6A",
+    "lat": 17.822701,
+    "lon": 83.344935,
+    "nearest_node": 8182330720
+  },
+  {
+    "name": "Lane No VJ-5A",
+    "lat": 17.822701,
+    "lon": 83.345427,
+    "nearest_node": 8182330724
+  },
+  {
+    "name": "Lane No VJ-12",
+    "lat": 17.826187,
+    "lon": 83.344048,
+    "nearest_node": 8182382074
+  },
+  {
+    "name": "Road No SD-5",
+    "lat": 17.827141,
+    "lon": 83.359418,
+    "nearest_node": 8182594554
+  },
+  {
+    "name": "Ameya Entrance",
+    "lat": 17.909998,
+    "lon": 83.428962,
+    "nearest_node": 8145250093
+  },
+  {
+    "name": "GSN Cottages Rd No. 2",
+    "lat": 17.894526,
+    "lon": 83.442705,
+    "nearest_node": 5297207610
+  },
+  {
+    "name": "GSN Cottages Rd No. 1",
+    "lat": 17.894599,
+    "lon": 83.44198,
+    "nearest_node": 5950828001
+  },
+  {
+    "name": "APSRTC Bheemili ( Bheemunipatnam ) Bus Station Inner Road",
+    "lat": 17.897825,
+    "lon": 83.445634,
+    "nearest_node": 12061130616
+  },
+  {
+    "name": "Gadu Street Rd no.1",
+    "lat": 17.893935,
+    "lon": 83.441558,
+    "nearest_node": 13185575990
+  },
+  {
+    "name": "GSN Cottages Rd No. 4",
+    "lat": 17.89409,
+    "lon": 83.442146,
+    "nearest_node": 13185575992
+  },
+  {
+    "name": "GSN Cottages Rd No. 3",
+    "lat": 17.894117,
+    "lon": 83.442285,
+    "nearest_node": 13185575992
+  },
+  {
+    "name": "residential toad",
+    "lat": 17.812133,
+    "lon": 83.20681,
+    "nearest_node": 10902779231
+  },
+  {
+    "name": "Panniru vari street",
+    "lat": 18.111579,
+    "lon": 83.414259,
+    "nearest_node": 8182409977
+  },
+  {
+    "name": "Naga Vamsapu Street",
+    "lat": 18.121551,
+    "lon": 83.408032,
+    "nearest_node": 2633363140
+  },
+  {
+    "name": "Rajiv Nagar Main Road",
+    "lat": 18.106553,
+    "lon": 83.418427,
+    "nearest_node": 2632309650
+  },
+  {
+    "name": "Om Mandiram Road",
+    "lat": 18.104494,
+    "lon": 83.411944,
+    "nearest_node": 8182084262
+  },
+  {
+    "name": "Kanukurthi vari street",
+    "lat": 18.109292,
+    "lon": 83.412665,
+    "nearest_node": 2632295182
+  },
+  {
+    "name": "Veluturi vari street",
+    "lat": 18.111319,
+    "lon": 83.415536,
+    "nearest_node": 9651677459
+  },
+  {
+    "name": "Lakka Pandiri Street",
+    "lat": 18.110124,
+    "lon": 83.413649,
+    "nearest_node": 8182342828
+  },
+  {
+    "name": "2nd Ln",
+    "lat": 18.097562,
+    "lon": 83.407967,
+    "nearest_node": 8181797650
+  },
+  {
+    "name": "4th Ln",
+    "lat": 18.098157,
+    "lon": 83.409411,
+    "nearest_node": 2632295140
+  },
+  {
+    "name": "Padmavathi Nagar line 1",
+    "lat": 18.0978,
+    "lon": 83.407601,
+    "nearest_node": 8181797715
+  },
+  {
+    "name": "Natraj Colony Line 1",
+    "lat": 18.101509,
+    "lon": 83.406831,
+    "nearest_node": 8205787366
+  },
+  {
+    "name": "3rd Line",
+    "lat": 18.098488,
+    "lon": 83.409122,
+    "nearest_node": 2632295140
+  },
+  {
+    "name": "Natraj Colony Line 5",
+    "lat": 18.099879,
+    "lon": 83.407971,
+    "nearest_node": 8181797708
+  },
+  {
+    "name": "Natraj Colony Line 2",
+    "lat": 18.10111,
+    "lon": 83.406622,
+    "nearest_node": 8205787366
+  },
+  {
+    "name": "Abad Street",
+    "lat": 18.115504,
+    "lon": 83.415145,
+    "nearest_node": 8182377514
+  },
+  {
+    "name": "Ayyakoneru bund road",
+    "lat": 18.10937,
+    "lon": 83.418832,
+    "nearest_node": 2632303426
+  },
+  {
+    "name": "M R O Office Road",
+    "lat": 18.119561,
+    "lon": 83.403938,
+    "nearest_node": 8205418816
+  },
+  {
+    "name": "Dakkina Street Masji Road",
+    "lat": 18.119586,
+    "lon": 83.405626,
+    "nearest_node": 8205348804
+  },
+  {
+    "name": "Medara Street",
+    "lat": 18.120675,
+    "lon": 83.410081,
+    "nearest_node": 8201535536
+  },
+  {
+    "name": "East Balija Street",
+    "lat": 18.124532,
+    "lon": 83.409023,
+    "nearest_node": 8201498948
+  },
+  {
+    "name": "Asapu Street",
+    "lat": 18.12104,
+    "lon": 83.410307,
+    "nearest_node": 8200614303
+  },
+  {
+    "name": "ramalayam veedhi",
+    "lat": 18.122857,
+    "lon": 83.412377,
+    "nearest_node": 3608742207
+  },
+  {
+    "name": "Kolagatla Street",
+    "lat": 18.118919,
+    "lon": 83.414248,
+    "nearest_node": 5309649599
+  },
+  {
+    "name": "AP model School Road",
+    "lat": 18.135734,
+    "lon": 83.427995,
+    "nearest_node": 8200984564
+  },
+  {
+    "name": "Yelugubanti Vari Street",
+    "lat": 18.113449,
+    "lon": 83.41139,
+    "nearest_node": 8193052258
+  },
+  {
+    "name": "sainadth colony",
+    "lat": 18.103977,
+    "lon": 83.410492,
+    "nearest_node": 8181768348
+  },
+  {
+    "name": "5th Line",
+    "lat": 18.095848,
+    "lon": 83.408377,
+    "nearest_node": 8181797652
+  },
+  {
+    "name": "Natraj Colony Line 4",
+    "lat": 18.100341,
+    "lon": 83.406959,
+    "nearest_node": 8181797669
+  },
+  {
+    "name": "padmavathi nagar",
+    "lat": 18.10005,
+    "lon": 83.408848,
+    "nearest_node": 13179802545
+  },
+  {
+    "name": "C Street",
+    "lat": 18.122297,
+    "lon": 83.419144,
+    "nearest_node": 8201606267
+  },
+  {
+    "name": "Boodi Street",
+    "lat": 18.11843,
+    "lon": 83.417156,
+    "nearest_node": 8182377482
+  },
+  {
+    "name": "Ghosha Hospital Road",
+    "lat": 18.116415,
+    "lon": 83.416044,
+    "nearest_node": 8182390129
+  },
+  {
+    "name": "Pothuri vari street",
+    "lat": 18.111121,
+    "lon": 83.414887,
+    "nearest_node": 8182410003
+  },
+  {
+    "name": "Gundala vari street",
+    "lat": 18.112573,
+    "lon": 83.413461,
+    "nearest_node": 8182409990
+  },
+  {
+    "name": "Gundala Vari Street",
+    "lat": 18.11169,
+    "lon": 83.413147,
+    "nearest_node": 8182409990
+  },
+  {
+    "name": "Shilparamam Road",
+    "lat": 18.116807,
+    "lon": 83.422922,
+    "nearest_node": 8182557463
+  },
+  {
+    "name": "Singapore Township Road",
+    "lat": 18.106287,
+    "lon": 83.42806,
+    "nearest_node": 8182642572
+  },
+  {
+    "name": "A.S.R nagar colony",
+    "lat": 18.090238,
+    "lon": 83.434877,
+    "nearest_node": 8186307934
+  },
+  {
+    "name": "Kothapeta Golla Street",
+    "lat": 18.123749,
+    "lon": 83.416742,
+    "nearest_node": 8201288980
+  },
+  {
+    "name": "Hanuman Nagar Main Road",
+    "lat": 18.132634,
+    "lon": 83.426781,
+    "nearest_node": 8200984535
+  },
+  {
+    "name": "Swamy Layout Main Road",
+    "lat": 18.137112,
+    "lon": 83.428421,
+    "nearest_node": 8200984559
+  },
+  {
+    "name": "Lakshmi Ganapathi Colony Lane 2",
+    "lat": 18.127088,
+    "lon": 83.419659,
+    "nearest_node": 8201116269
+  },
+  {
+    "name": "1st Avenue",
+    "lat": 18.122917,
+    "lon": 83.418101,
+    "nearest_node": 8201306147
+  },
+  {
+    "name": "A Street",
+    "lat": 18.123087,
+    "lon": 83.418783,
+    "nearest_node": 8201606266
+  },
+  {
+    "name": "Gunturu vari street",
+    "lat": 18.122062,
+    "lon": 83.414467,
+    "nearest_node": 8201387307
+  },
+  {
+    "name": "West Balija Street",
+    "lat": 18.123916,
+    "lon": 83.408053,
+    "nearest_node": 8205943323
+  },
+  {
+    "name": "Nalla Street",
+    "lat": 18.121674,
+    "lon": 83.408942,
+    "nearest_node": 8201499026
+  },
+  {
+    "name": "Ashta Lakshmi Nagar Road",
+    "lat": 18.123544,
+    "lon": 83.418956,
+    "nearest_node": 8201606242
+  },
+  {
+    "name": "3rd Avenue",
+    "lat": 18.121986,
+    "lon": 83.419665,
+    "nearest_node": 8201606274
+  },
+  {
+    "name": "2nd Avenue",
+    "lat": 18.122663,
+    "lon": 83.418583,
+    "nearest_node": 8201606270
+  },
+  {
+    "name": "B Street",
+    "lat": 18.122862,
+    "lon": 83.419228,
+    "nearest_node": 8201606271
+  },
+  {
+    "name": "D Street",
+    "lat": 18.121889,
+    "lon": 83.419282,
+    "nearest_node": 8201606275
+  },
+  {
+    "name": "Dakkina Street",
+    "lat": 18.118817,
+    "lon": 83.406099,
+    "nearest_node": 8205418780
+  },
+  {
+    "name": "Sri Nagar Colony Road",
+    "lat": 18.121042,
+    "lon": 83.398231,
+    "nearest_node": 13179757892
+  },
+  {
+    "name": "Gajularega Underground Bridge",
+    "lat": 18.120055,
+    "lon": 83.398795,
+    "nearest_node": 8205453171
+  },
+  {
+    "name": "Natraj Colony Line 3",
+    "lat": 18.100724,
+    "lon": 83.406714,
+    "nearest_node": 8205787370
+  },
+  {
+    "name": "Boorlu Peta Road",
+    "lat": 18.119066,
+    "lon": 83.402477,
+    "nearest_node": 8205943285
+  },
+  {
+    "name": "Siddha Battula Street",
+    "lat": 18.11914,
+    "lon": 83.404365,
+    "nearest_node": 8205943269
+  },
+  {
+    "name": "Akasapu street",
+    "lat": 18.117934,
+    "lon": 83.404891,
+    "nearest_node": 8205943260
+  },
+  {
+    "name": "Kanukurthi vari Street",
+    "lat": 18.108519,
+    "lon": 83.412942,
+    "nearest_node": 13179889601
+  },
+  {
+    "name": "APSRTC Nellimarla  Bus Station Inner Road",
+    "lat": 18.165313,
+    "lon": 83.446649,
+    "nearest_node": 11775338240
+  }
+]

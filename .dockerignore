@@ -1,0 +1,11 @@
+.git
+.env
+backend/.env
+frontend/node_modules
+frontend/dist
+**/__pycache__
+**/*.pyc
+.pytest_cache
+backend/data/audio_uploads
+backend/data/*.graphml
+*.pdf

@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: ap108-emergency-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: GROQ_WHISPER_MODEL
+        value: whisper-large-v3-turbo
+      - key: GROQ_TRIAGE_MODEL
+        value: openai/gpt-oss-20b
+      - key: GEMINI_EMBED_MODEL
+        value: gemini-embedding-001

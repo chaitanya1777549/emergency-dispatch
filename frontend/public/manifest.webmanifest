@@ -1,0 +1,19 @@
+{
+  "name": "AP-108 Voice SOS",
+  "short_name": "AP-108 SOS",
+  "description": "One-tap voice emergency reporting for Visakhapatnam & Vizianagaram (AP-108/101)",
+  "start_url": "/sos",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3EAE0",
+  "theme_color": "#2B1810",
+  "icons": [
+    {
+      "src": "/icon-108.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

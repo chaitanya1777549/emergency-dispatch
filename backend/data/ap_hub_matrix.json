@@ -1,0 +1,1192 @@
+{
+  "King George Hospital (KGH)": {
+    "King George Hospital (KGH)": {
+      "distance_km": 0.0,
+      "eta_min": 0.0
+    },
+    "MVP Colony": {
+      "distance_km": 6.0,
+      "eta_min": 7.32
+    },
+    "NAD Junction": {
+      "distance_km": 10.77,
+      "eta_min": 12.66
+    },
+    "Gajuwaka Junction": {
+      "distance_km": 14.8,
+      "eta_min": 20.54
+    },
+    "Madhurawada (NH-16)": {
+      "distance_km": 14.93,
+      "eta_min": 14.4
+    },
+    "Bheemili (Bheemunipatnam)": {
+      "distance_km": 31.97,
+      "eta_min": 30.16
+    },
+    "Tagarapuvalasa Bridge (NH-16)": {
+      "distance_km": 33.87,
+      "eta_min": 35.17
+    },
+    "Raghu Engineering College (Dakamarri)": {
+      "distance_km": 36.4,
+      "eta_min": 33.32
+    },
+    "Pendurthi": {
+      "distance_km": 20.77,
+      "eta_min": 24.18
+    },
+    "Kothavalasa": {
+      "distance_km": 29.13,
+      "eta_min": 31.31
+    },
+    "Bhogapuram (NH-16 Corridor)": {
+      "distance_km": 46.97,
+      "eta_min": 49.9
+    },
+    "Vizianagaram Government General Hospital (GGH)": {
+      "distance_km": 52.38,
+      "eta_min": 48.13
+    },
+    "Nellimarla": {
+      "distance_km": 61.16,
+      "eta_min": 56.4
+    },
+    "Srungavarapukota (S.Kota)": {
+      "distance_km": 52.74,
+      "eta_min": 52.57
+    },
+    "Gajapathinagaram": {
+      "distance_km": 74.52,
+      "eta_min": 71.08
+    },
+    "Cheepurupalli": {
+      "distance_km": 106.59,
+      "eta_min": 105.23
+    },
+    "Bobbili": {
+      "distance_km": 85.48,
+      "eta_min": 80.75
+    }
+  },
+  "MVP Colony": {
+    "King George Hospital (KGH)": {
+      "distance_km": 5.99,
+      "eta_min": 7.41
+    },
+    "MVP Colony": {
+      "distance_km": 0.0,
+      "eta_min": 0.0
+    },
+    "NAD Junction": {
+      "distance_km": 12.83,
+      "eta_min": 11.42
+    },
+    "Gajuwaka Junction": {
+      "distance_km": 21.35,
+      "eta_min": 19.67
+    },
+    "Madhurawada (NH-16)": {
+      "distance_km": 10.02,
+      "eta_min": 9.29
+    },
+    "Bheemili (Bheemunipatnam)": {
+      "distance_km": 27.06,
+      "eta_min": 25.06
+    },
+    "Tagarapuvalasa Bridge (NH-16)": {
+      "distance_km": 28.96,
+      "eta_min": 30.06
+    },
+    "Raghu Engineering College (Dakamarri)": {
+      "distance_km": 31.49,
+      "eta_min": 28.22
+    },
+    "Pendurthi": {
+      "distance_km": 22.84,
+      "eta_min": 22.95
+    },
+    "Kothavalasa": {
+      "distance_km": 31.2,
+      "eta_min": 30.08
+    },
+    "Bhogapuram (NH-16 Corridor)": {
+      "distance_km": 42.06,
+      "eta_min": 44.8
+    },
+    "Vizianagaram Government General Hospital (GGH)": {
+      "distance_km": 47.47,
+      "eta_min": 43.03
+    },
+    "Nellimarla": {
+      "distance_km": 56.25,
+      "eta_min": 51.3
+    },
+    "Srungavarapukota (S.Kota)": {
+      "distance_km": 54.8,
+      "eta_min": 51.34
+    },
+    "Gajapathinagaram": {
+      "distance_km": 69.61,
+      "eta_min": 65.97
+    },
+    "Cheepurupalli": {
+      "distance_km": 101.69,
+      "eta_min": 100.12
+    },
+    "Bobbili": {
+      "distance_km": 80.57,
+      "eta_min": 75.64
+    }
+  },
+  "NAD Junction": {
+    "King George Hospital (KGH)": {
+      "distance_km": 10.27,
+      "eta_min": 11.98
+    },
+    "MVP Colony": {
+      "distance_km": 12.25,
+      "eta_min": 10.51
+    },
+    "NAD Junction": {
+      "distance_km": 0.0,
+      "eta_min": 0.0
+    },
+    "Gajuwaka Junction": {
+      "distance_km": 9.77,
+      "eta_min": 10.92
+    },
+    "Madhurawada (NH-16)": {
+      "distance_km": 21.17,
+      "eta_min": 17.58
+    },
+    "Bheemili (Bheemunipatnam)": {
+      "distance_km": 38.22,
+      "eta_min": 33.34
+    },
+    "Tagarapuvalasa Bridge (NH-16)": {
+      "distance_km": 40.11,
+      "eta_min": 38.35
+    },
+    "Raghu Engineering College (Dakamarri)": {
+      "distance_km": 42.64,
+      "eta_min": 36.51
+    },
+    "Pendurthi": {
+      "distance_km": 10.7,
+      "eta_min": 13.72
+    },
+    "Kothavalasa": {
+      "distance_km": 19.06,
+      "eta_min": 20.85
+    },
+    "Bhogapuram (NH-16 Corridor)": {
+      "distance_km": 53.21,
+      "eta_min": 53.08
+    },
+    "Vizianagaram Government General Hospital (GGH)": {
+      "distance_km": 58.62,
+      "eta_min": 51.32
+    },
+    "Nellimarla": {
+      "distance_km": 67.41,
+      "eta_min": 59.59
+    },
+    "Srungavarapukota (S.Kota)": {
+      "distance_km": 42.66,
+      "eta_min": 42.11
+    },
+    "Gajapathinagaram": {
+      "distance_km": 80.76,
+      "eta_min": 74.26
+    },
+    "Cheepurupalli": {
+      "distance_km": 112.84,
+      "eta_min": 108.41
+    },
+    "Bobbili": {
+      "distance_km": 91.72,
+      "eta_min": 83.93
+    }
+  },
+  "Gajuwaka Junction": {
+    "King George Hospital (KGH)": {
+      "distance_km": 19.12,
+      "eta_min": 21.86
+    },
+    "MVP Colony": {
+      "distance_km": 21.09,
+      "eta_min": 20.39
+    },
+    "NAD Junction": {
+      "distance_km": 9.72,
+      "eta_min": 11.8
+    },
+    "Gajuwaka Junction": {
+      "distance_km": 0.0,
+      "eta_min": 0.0
+    },
+    "Madhurawada (NH-16)": {
+      "distance_km": 30.02,
+      "eta_min": 27.46
+    },
+    "Bheemili (Bheemunipatnam)": {
+      "distance_km": 47.06,
+      "eta_min": 43.22
+    },
+    "Tagarapuvalasa Bridge (NH-16)": {
+      "distance_km": 48.96,
+      "eta_min": 48.23
+    },
+    "Raghu Engineering College (Dakamarri)": {
+      "distance_km": 51.49,
+      "eta_min": 46.39
+    },
+    "Pendurthi": {
+      "distance_km": 19.73,
+      "eta_min": 23.33
+    },
+    "Kothavalasa": {
+      "distance_km": 28.09,
+      "eta_min": 30.45
+    },
+    "Bhogapuram (NH-16 Corridor)": {
+      "distance_km": 62.06,
+      "eta_min": 62.96
+    },
+    "Vizianagaram Government General Hospital (GGH)": {
+      "distance_km": 67.47,
+      "eta_min": 61.2
+    },
+    "Nellimarla": {
+      "distance_km": 76.25,
+      "eta_min": 69.46
+    },
+    "Srungavarapukota (S.Kota)": {
+      "distance_km": 51.69,
+      "eta_min": 51.72
+    },
+    "Gajapathinagaram": {
+      "distance_km": 89.61,
+      "eta_min": 84.14
+    },
+    "Cheepurupalli": {
+      "distance_km": 121.68,
+      "eta_min": 118.29
+    },
+    "Bobbili": {
+      "distance_km": 100.57,
+      "eta_min": 93.81
+    }
+  },
+  "Madhurawada (NH-16)": {
+    "King George Hospital (KGH)": {
+      "distance_km": 15.61,
+      "eta_min": 15.99
+    },
+    "MVP Colony": {
+      "distance_km": 10.69,
+      "eta_min": 10.86
+    },
+    "NAD Junction": {
+      "distance_km": 22.45,
+      "eta_min": 20.01
+    },
+    "Gajuwaka Junction": {
+      "distance_km": 30.97,
+      "eta_min": 28.25
+    },
+    "Madhurawada (NH-16)": {
+      "distance_km": 0.0,
+      "eta_min": 0.0
+    },
+    "Bheemili (Bheemunipatnam)": {
+      "distance_km": 17.06,
+      "eta_min": 17.47
+    },
+    "Tagarapuvalasa Bridge (NH-16)": {
+      "distance_km": 18.95,
+      "eta_min": 22.48
+    },
+    "Raghu Engineering College (Dakamarri)": {
+      "distance_km": 21.48,
+      "eta_min": 20.63
+    },
+    "Pendurthi": {
+      "distance_km": 32.46,
+      "eta_min": 31.53
+    },
+    "Kothavalasa": {
+      "distance_km": 40.82,
+      "eta_min": 38.66
+    },
+    "Bhogapuram (NH-16 Corridor)": {
+      "distance_km": 32.05,
+      "eta_min": 37.21
+    },
+    "Vizianagaram Government General Hospital (GGH)": {
+      "distance_km": 37.46,
+      "eta_min": 35.44
+    },
+    "Nellimarla": {
+      "distance_km": 46.25,
+      "eta_min": 43.71
+    },
+    "Srungavarapukota (S.Kota)": {
+      "distance_km": 64.43,
+      "eta_min": 59.92
+    },
+    "Gajapathinagaram": {
+      "distance_km": 59.6,
+      "eta_min": 58.39
+    },
+    "Cheepurupalli": {
+      "distance_km": 91.68,
+      "eta_min": 92.54
+    },
+    "Bobbili": {
+      "distance_km": 70.56,
+      "eta_min": 68.06
+    }
+  },
+  "Bheemili (Bheemunipatnam)": {
+    "King George Hospital (KGH)": {
+      "distance_km": 31.93,
+      "eta_min": 30.12
+    },
+    "MVP Colony": {
+      "distance_km": 27.0,
+      "eta_min": 25.0
+    },
+    "NAD Junction": {
+      "distance_km": 38.77,
+      "eta_min": 34.14
+    },
+    "Gajuwaka Junction": {
+      "distance_km": 47.29,
+      "eta_min": 42.38
+    },
+    "Madhurawada (NH-16)": {
+      "distance_km": 19.42,
+      "eta_min": 18.85
+    },
+    "Bheemili (Bheemunipatnam)": {
+      "distance_km": 0.0,
+      "eta_min": 0.0
+    },
+    "Tagarapuvalasa Bridge (NH-16)": {
+      "distance_km": 7.54,
+      "eta_min": 9.6
+    },
+    "Raghu Engineering College (Dakamarri)": {
+      "distance_km": 11.41,
+      "eta_min": 13.97
+    },
+    "Pendurthi": {
+      "distance_km": 48.78,
+      "eta_min": 45.66
+    },
+    "Kothavalasa": {
+      "distance_km": 57.14,
+      "eta_min": 52.79
+    },
+    "Bhogapuram (NH-16 Corridor)": {
+      "distance_km": 21.98,
+      "eta_min": 30.55
+    },
+    "Vizianagaram Government General Hospital (GGH)": {
+      "distance_km": 27.39,
+      "eta_min": 28.78
+    },
+    "Nellimarla": {
+      "distance_km": 36.18,
+      "eta_min": 37.05
+    },
+    "Srungavarapukota (S.Kota)": {
+      "distance_km": 80.74,
+      "eta_min": 74.05
+    },
+    "Gajapathinagaram": {
+      "distance_km": 49.53,
+      "eta_min": 51.73
+    },
+    "Cheepurupalli": {
+      "distance_km": 81.61,
+      "eta_min": 85.88
+    },
+    "Bobbili": {
+      "distance_km": 60.49,
+      "eta_min": 61.39
+    }
+  },
+  "Tagarapuvalasa Bridge (NH-16)": {
+    "King George Hospital (KGH)": {
+      "distance_km": 35.04,
+      "eta_min": 31.82
+    },
+    "MVP Colony": {
+      "distance_km": 30.11,
+      "eta_min": 26.69
+    },
+    "NAD Junction": {
+      "distance_km": 41.88,
+      "eta_min": 35.83
+    },
+    "Gajuwaka Junction": {
+      "distance_km": 50.39,
+      "eta_min": 44.08
+    },
+    "Madhurawada (NH-16)": {
+      "distance_km": 22.53,
+      "eta_min": 20.55
+    },
+    "Bheemili (Bheemunipatnam)": {
+      "distance_km": 7.54,
+      "eta_min": 9.6
+    },
+    "Tagarapuvalasa Bridge (NH-16)": {
+      "distance_km": 0.0,
+      "eta_min": 0.0
+    },
+    "Raghu Engineering College (Dakamarri)": {
+      "distance_km": 7.32,
+      "eta_min": 10.07
+    },
+    "Pendurthi": {
+      "distance_km": 51.89,
+      "eta_min": 47.36
+    },
+    "Kothavalasa": {
+      "distance_km": 60.24,
+      "eta_min": 54.49
+    },
+    "Bhogapuram (NH-16 Corridor)": {
+      "distance_km": 15.58,
+      "eta_min": 26.2
+    },
+    "Vizianagaram Government General Hospital (GGH)": {
+      "distance_km": 23.3,
+      "eta_min": 24.88
+    },
+    "Nellimarla": {
+      "distance_km": 32.08,
+      "eta_min": 33.15
+    },
+    "Srungavarapukota (S.Kota)": {
+      "distance_km": 83.85,
+      "eta_min": 75.75
+    },
+    "Gajapathinagaram": {
+      "distance_km": 45.43,
+      "eta_min": 47.83
+    },
+    "Cheepurupalli": {
+      "distance_km": 77.51,
+      "eta_min": 81.98
+    },
+    "Bobbili": {
+      "distance_km": 56.39,
+      "eta_min": 57.49
+    }
+  },
+  "Raghu Engineering College (Dakamarri)": {
+    "King George Hospital (KGH)": {
+      "distance_km": 36.56,
+      "eta_min": 33.79
+    },
+    "MVP Colony": {
+      "distance_km": 31.64,
+      "eta_min": 28.66
+    },
+    "NAD Junction": {
+      "distance_km": 43.4,
+      "eta_min": 37.81
+    },
+    "Gajuwaka Junction": {
+      "distance_km": 51.92,
+      "eta_min": 46.05
+    },
+    "Madhurawada (NH-16)": {
+      "distance_km": 24.05,
+      "eta_min": 22.52
+    },
+    "Bheemili (Bheemunipatnam)": {
+      "distance_km": 11.13,
+      "eta_min": 13.23
+    },
+    "Tagarapuvalasa Bridge (NH-16)": {
+      "distance_km": 5.77,
+      "eta_min": 7.74
+    },
+    "Raghu Engineering College (Dakamarri)": {
+      "distance_km": 0.0,
+      "eta_min": 0.0
+    },
+    "Pendurthi": {
+      "distance_km": 53.41,
+      "eta_min": 49.33
+    },
+    "Kothavalasa": {
+      "distance_km": 61.77,
+      "eta_min": 56.46
+    },
+    "Bhogapuram (NH-16 Corridor)": {
+      "distance_km": 12.71,
+      "eta_min": 21.29
+    },
+    "Vizianagaram Government General Hospital (GGH)": {
+      "distance_km": 17.1,
+      "eta_min": 17.71
+    },
+    "Nellimarla": {
+      "distance_km": 25.88,
+      "eta_min": 25.98
+    },
+    "Srungavarapukota (S.Kota)": {
+      "distance_km": 85.38,
+      "eta_min": 77.72
+    },
+    "Gajapathinagaram": {
+      "distance_km": 39.24,
+      "eta_min": 40.66
+    },
+    "Cheepurupalli": {
+      "distance_km": 71.32,
+      "eta_min": 74.81
+    },
+    "Bobbili": {
+      "distance_km": 50.2,
+      "eta_min": 50.32
+    }
+  },
+  "Pendurthi": {
+    "King George Hospital (KGH)": {
+      "distance_km": 20.57,
+      "eta_min": 24.45
+    },
+    "MVP Colony": {
+      "distance_km": 22.55,
+      "eta_min": 22.98
+    },
+    "NAD Junction": {
+      "distance_km": 10.4,
+      "eta_min": 13.13
+    },
+    "Gajuwaka Junction": {
+      "distance_km": 19.91,
+      "eta_min": 22.88
+    },
+    "Madhurawada (NH-16)": {
+      "distance_km": 31.47,
+      "eta_min": 30.05
+    },
+    "Bheemili (Bheemunipatnam)": {
+      "distance_km": 48.51,
+      "eta_min": 45.82
+    },
+    "Tagarapuvalasa Bridge (NH-16)": {
+      "distance_km": 50.41,
+      "eta_min": 50.82
+    },
+    "Raghu Engineering College (Dakamarri)": {
+      "distance_km": 52.94,
+      "eta_min": 48.98
+    },
+    "Pendurthi": {
+      "distance_km": 0.0,
+      "eta_min": 0.0
+    },
+    "Kothavalasa": {
+      "distance_km": 9.12,
+      "eta_min": 8.65
+    },
+    "Bhogapuram (NH-16 Corridor)": {
+      "distance_km": 63.51,
+      "eta_min": 65.56
+    },
+    "Vizianagaram Government General Hospital (GGH)": {
+      "distance_km": 68.92,
+      "eta_min": 63.79
+    },
+    "Nellimarla": {
+      "distance_km": 77.7,
+      "eta_min": 72.06
+    },
+    "Srungavarapukota (S.Kota)": {
+      "distance_km": 32.72,
+      "eta_min": 29.91
+    },
+    "Gajapathinagaram": {
+      "distance_km": 91.06,
+      "eta_min": 86.73
+    },
+    "Cheepurupalli": {
+      "distance_km": 123.14,
+      "eta_min": 120.88
+    },
+    "Bobbili": {
+      "distance_km": 102.02,
+      "eta_min": 96.4
+    }
+  },
+  "Kothavalasa": {
+    "King George Hospital (KGH)": {
+      "distance_km": 29.14,
+      "eta_min": 32.05
+    },
+    "MVP Colony": {
+      "distance_km": 31.12,
+      "eta_min": 30.57
+    },
+    "NAD Junction": {
+      "distance_km": 18.97,
+      "eta_min": 20.73
+    },
+    "Gajuwaka Junction": {
+      "distance_km": 28.48,
+      "eta_min": 30.47
+    },
+    "Madhurawada (NH-16)": {
+      "distance_km": 40.04,
+      "eta_min": 37.64
+    },
+    "Bheemili (Bheemunipatnam)": {
+      "distance_km": 57.09,
+      "eta_min": 53.41
+    },
+    "Tagarapuvalasa Bridge (NH-16)": {
+      "distance_km": 58.98,
+      "eta_min": 58.41
+    },
+    "Raghu Engineering College (Dakamarri)": {
+      "distance_km": 61.51,
+      "eta_min": 56.57
+    },
+    "Pendurthi": {
+      "distance_km": 9.49,
+      "eta_min": 9.13
+    },
+    "Kothavalasa": {
+      "distance_km": 0.0,
+      "eta_min": 0.0
+    },
+    "Bhogapuram (NH-16 Corridor)": {
+      "distance_km": 72.08,
+      "eta_min": 73.15
+    },
+    "Vizianagaram Government General Hospital (GGH)": {
+      "distance_km": 77.49,
+      "eta_min": 71.38
+    },
+    "Nellimarla": {
+      "distance_km": 86.27,
+      "eta_min": 79.65
+    },
+    "Srungavarapukota (S.Kota)": {
+      "distance_km": 24.1,
+      "eta_min": 21.93
+    },
+    "Gajapathinagaram": {
+      "distance_km": 99.63,
+      "eta_min": 94.33
+    },
+    "Cheepurupalli": {
+      "distance_km": 131.71,
+      "eta_min": 128.48
+    },
+    "Bobbili": {
+      "distance_km": 110.59,
+      "eta_min": 103.99
+    }
+  },
+  "Bhogapuram (NH-16 Corridor)": {
+    "King George Hospital (KGH)": {
+      "distance_km": 47.02,
+      "eta_min": 51.35
+    },
+    "MVP Colony": {
+      "distance_km": 42.09,
+      "eta_min": 46.22
+    },
+    "NAD Junction": {
+      "distance_km": 53.86,
+      "eta_min": 55.36
+    },
+    "Gajuwaka Junction": {
+      "distance_km": 62.38,
+      "eta_min": 63.61
+    },
+    "Madhurawada (NH-16)": {
+      "distance_km": 34.51,
+      "eta_min": 40.08
+    },
+    "Bheemili (Bheemunipatnam)": {
+      "distance_km": 21.58,
+      "eta_min": 30.78
+    },
+    "Tagarapuvalasa Bridge (NH-16)": {
+      "distance_km": 16.22,
+      "eta_min": 25.3
+    },
+    "Raghu Engineering College (Dakamarri)": {
+      "distance_km": 13.48,
+      "eta_min": 22.14
+    },
+    "Pendurthi": {
+      "distance_km": 63.87,
+      "eta_min": 66.89
+    },
+    "Kothavalasa": {
+      "distance_km": 72.23,
+      "eta_min": 74.02
+    },
+    "Bhogapuram (NH-16 Corridor)": {
+      "distance_km": 0.0,
+      "eta_min": 0.0
+    },
+    "Vizianagaram Government General Hospital (GGH)": {
+      "distance_km": 18.4,
+      "eta_min": 21.54
+    },
+    "Nellimarla": {
+      "distance_km": 22.67,
+      "eta_min": 28.36
+    },
+    "Srungavarapukota (S.Kota)": {
+      "distance_km": 95.83,
+      "eta_min": 95.28
+    },
+    "Gajapathinagaram": {
+      "distance_km": 38.09,
+      "eta_min": 46.0
+    },
+    "Cheepurupalli": {
+      "distance_km": 57.16,
+      "eta_min": 77.51
+    },
+    "Bobbili": {
+      "distance_km": 49.05,
+      "eta_min": 55.67
+    }
+  },
+  "Vizianagaram Government General Hospital (GGH)": {
+    "King George Hospital (KGH)": {
+      "distance_km": 52.28,
+      "eta_min": 48.38
+    },
+    "MVP Colony": {
+      "distance_km": 47.35,
+      "eta_min": 43.25
+    },
+    "NAD Junction": {
+      "distance_km": 59.12,
+      "eta_min": 52.39
+    },
+    "Gajuwaka Junction": {
+      "distance_km": 67.64,
+      "eta_min": 60.64
+    },
+    "Madhurawada (NH-16)": {
+      "distance_km": 39.77,
+      "eta_min": 37.11
+    },
+    "Bheemili (Bheemunipatnam)": {
+      "distance_km": 26.84,
+      "eta_min": 27.81
+    },
+    "Tagarapuvalasa Bridge (NH-16)": {
+      "distance_km": 21.48,
+      "eta_min": 22.33
+    },
+    "Raghu Engineering College (Dakamarri)": {
+      "distance_km": 17.89,
+      "eta_min": 18.43
+    },
+    "Pendurthi": {
+      "distance_km": 69.13,
+      "eta_min": 63.92
+    },
+    "Kothavalasa": {
+      "distance_km": 77.49,
+      "eta_min": 71.05
+    },
+    "Bhogapuram (NH-16 Corridor)": {
+      "distance_km": 18.46,
+      "eta_min": 21.66
+    },
+    "Vizianagaram Government General Hospital (GGH)": {
+      "distance_km": 0.0,
+      "eta_min": 0.0
+    },
+    "Nellimarla": {
+      "distance_km": 10.21,
+      "eta_min": 10.14
+    },
+    "Srungavarapukota (S.Kota)": {
+      "distance_km": 101.09,
+      "eta_min": 92.31
+    },
+    "Gajapathinagaram": {
+      "distance_km": 23.46,
+      "eta_min": 25.87
+    },
+    "Cheepurupalli": {
+      "distance_km": 44.7,
+      "eta_min": 59.28
+    },
+    "Bobbili": {
+      "distance_km": 34.42,
+      "eta_min": 35.54
+    }
+  },
+  "Nellimarla": {
+    "King George Hospital (KGH)": {
+      "distance_km": 61.0,
+      "eta_min": 56.55
+    },
+    "MVP Colony": {
+      "distance_km": 56.07,
+      "eta_min": 51.42
+    },
+    "NAD Junction": {
+      "distance_km": 67.84,
+      "eta_min": 60.56
+    },
+    "Gajuwaka Junction": {
+      "distance_km": 76.36,
+      "eta_min": 68.81
+    },
+    "Madhurawada (NH-16)": {
+      "distance_km": 48.49,
+      "eta_min": 45.28
+    },
+    "Bheemili (Bheemunipatnam)": {
+      "distance_km": 35.56,
+      "eta_min": 35.98
+    },
+    "Tagarapuvalasa Bridge (NH-16)": {
+      "distance_km": 30.2,
+      "eta_min": 30.5
+    },
+    "Raghu Engineering College (Dakamarri)": {
+      "distance_km": 26.61,
+      "eta_min": 26.6
+    },
+    "Pendurthi": {
+      "distance_km": 77.85,
+      "eta_min": 72.09
+    },
+    "Kothavalasa": {
+      "distance_km": 86.21,
+      "eta_min": 79.22
+    },
+    "Bhogapuram (NH-16 Corridor)": {
+      "distance_km": 23.46,
+      "eta_min": 29.7
+    },
+    "Vizianagaram Government General Hospital (GGH)": {
+      "distance_km": 8.73,
+      "eta_min": 9.98
+    },
+    "Nellimarla": {
+      "distance_km": 0.0,
+      "eta_min": 0.0
+    },
+    "Srungavarapukota (S.Kota)": {
+      "distance_km": 109.81,
+      "eta_min": 100.48
+    },
+    "Gajapathinagaram": {
+      "distance_km": 26.92,
+      "eta_min": 29.22
+    },
+    "Cheepurupalli": {
+      "distance_km": 34.68,
+      "eta_min": 49.56
+    },
+    "Bobbili": {
+      "distance_km": 37.88,
+      "eta_min": 38.89
+    }
+  },
+  "Srungavarapukota (S.Kota)": {
+    "King George Hospital (KGH)": {
+      "distance_km": 52.74,
+      "eta_min": 53.3
+    },
+    "MVP Colony": {
+      "distance_km": 54.71,
+      "eta_min": 51.82
+    },
+    "NAD Junction": {
+      "distance_km": 42.57,
+      "eta_min": 41.98
+    },
+    "Gajuwaka Junction": {
+      "distance_km": 52.07,
+      "eta_min": 51.72
+    },
+    "Madhurawada (NH-16)": {
+      "distance_km": 63.64,
+      "eta_min": 58.89
+    },
+    "Bheemili (Bheemunipatnam)": {
+      "distance_km": 80.68,
+      "eta_min": 74.66
+    },
+    "Tagarapuvalasa Bridge (NH-16)": {
+      "distance_km": 82.58,
+      "eta_min": 79.66
+    },
+    "Raghu Engineering College (Dakamarri)": {
+      "distance_km": 85.11,
+      "eta_min": 77.82
+    },
+    "Pendurthi": {
+      "distance_km": 33.09,
+      "eta_min": 30.38
+    },
+    "Kothavalasa": {
+      "distance_km": 24.09,
+      "eta_min": 21.92
+    },
+    "Bhogapuram (NH-16 Corridor)": {
+      "distance_km": 95.68,
+      "eta_min": 94.4
+    },
+    "Vizianagaram Government General Hospital (GGH)": {
+      "distance_km": 101.09,
+      "eta_min": 92.63
+    },
+    "Nellimarla": {
+      "distance_km": 109.87,
+      "eta_min": 100.9
+    },
+    "Srungavarapukota (S.Kota)": {
+      "distance_km": 0.0,
+      "eta_min": 0.0
+    },
+    "Gajapathinagaram": {
+      "distance_km": 123.23,
+      "eta_min": 115.58
+    },
+    "Cheepurupalli": {
+      "distance_km": 155.3,
+      "eta_min": 149.73
+    },
+    "Bobbili": {
+      "distance_km": 134.19,
+      "eta_min": 125.24
+    }
+  },
+  "Gajapathinagaram": {
+    "King George Hospital (KGH)": {
+      "distance_km": 74.42,
+      "eta_min": 71.27
+    },
+    "MVP Colony": {
+      "distance_km": 69.49,
+      "eta_min": 66.15
+    },
+    "NAD Junction": {
+      "distance_km": 81.26,
+      "eta_min": 75.29
+    },
+    "Gajuwaka Junction": {
+      "distance_km": 89.78,
+      "eta_min": 83.53
+    },
+    "Madhurawada (NH-16)": {
+      "distance_km": 61.91,
+      "eta_min": 60.0
+    },
+    "Bheemili (Bheemunipatnam)": {
+      "distance_km": 48.98,
+      "eta_min": 50.71
+    },
+    "Tagarapuvalasa Bridge (NH-16)": {
+      "distance_km": 43.62,
+      "eta_min": 45.22
+    },
+    "Raghu Engineering College (Dakamarri)": {
+      "distance_km": 40.03,
+      "eta_min": 41.32
+    },
+    "Pendurthi": {
+      "distance_km": 91.27,
+      "eta_min": 86.81
+    },
+    "Kothavalasa": {
+      "distance_km": 99.63,
+      "eta_min": 93.94
+    },
+    "Bhogapuram (NH-16 Corridor)": {
+      "distance_km": 40.6,
+      "eta_min": 45.85
+    },
+    "Vizianagaram Government General Hospital (GGH)": {
+      "distance_km": 22.91,
+      "eta_min": 25.48
+    },
+    "Nellimarla": {
+      "distance_km": 26.91,
+      "eta_min": 29.21
+    },
+    "Srungavarapukota (S.Kota)": {
+      "distance_km": 123.23,
+      "eta_min": 115.2
+    },
+    "Gajapathinagaram": {
+      "distance_km": 0.0,
+      "eta_min": 0.0
+    },
+    "Cheepurupalli": {
+      "distance_km": 32.1,
+      "eta_min": 34.17
+    },
+    "Bobbili": {
+      "distance_km": 10.98,
+      "eta_min": 9.69
+    }
+  },
+  "Cheepurupalli": {
+    "King George Hospital (KGH)": {
+      "distance_km": 106.51,
+      "eta_min": 105.44
+    },
+    "MVP Colony": {
+      "distance_km": 101.58,
+      "eta_min": 100.31
+    },
+    "NAD Junction": {
+      "distance_km": 113.35,
+      "eta_min": 109.45
+    },
+    "Gajuwaka Junction": {
+      "distance_km": 121.87,
+      "eta_min": 117.7
+    },
+    "Madhurawada (NH-16)": {
+      "distance_km": 94.0,
+      "eta_min": 94.17
+    },
+    "Bheemili (Bheemunipatnam)": {
+      "distance_km": 81.07,
+      "eta_min": 84.87
+    },
+    "Tagarapuvalasa Bridge (NH-16)": {
+      "distance_km": 75.71,
+      "eta_min": 79.39
+    },
+    "Raghu Engineering College (Dakamarri)": {
+      "distance_km": 72.12,
+      "eta_min": 75.49
+    },
+    "Pendurthi": {
+      "distance_km": 123.36,
+      "eta_min": 120.98
+    },
+    "Kothavalasa": {
+      "distance_km": 131.72,
+      "eta_min": 128.11
+    },
+    "Bhogapuram (NH-16 Corridor)": {
+      "distance_km": 57.94,
+      "eta_min": 78.85
+    },
+    "Vizianagaram Government General Hospital (GGH)": {
+      "distance_km": 43.22,
+      "eta_min": 59.12
+    },
+    "Nellimarla": {
+      "distance_km": 34.68,
+      "eta_min": 49.56
+    },
+    "Srungavarapukota (S.Kota)": {
+      "distance_km": 155.32,
+      "eta_min": 149.37
+    },
+    "Gajapathinagaram": {
+      "distance_km": 32.09,
+      "eta_min": 34.16
+    },
+    "Cheepurupalli": {
+      "distance_km": 0.0,
+      "eta_min": 0.0
+    },
+    "Bobbili": {
+      "distance_km": 21.12,
+      "eta_min": 24.48
+    }
+  },
+  "Bobbili": {
+    "King George Hospital (KGH)": {
+      "distance_km": 85.39,
+      "eta_min": 80.95
+    },
+    "MVP Colony": {
+      "distance_km": 80.46,
+      "eta_min": 75.82
+    },
+    "NAD Junction": {
+      "distance_km": 92.23,
+      "eta_min": 84.97
+    },
+    "Gajuwaka Junction": {
+      "distance_km": 100.75,
+      "eta_min": 93.21
+    },
+    "Madhurawada (NH-16)": {
+      "distance_km": 72.88,
+      "eta_min": 69.68
+    },
+    "Bheemili (Bheemunipatnam)": {
+      "distance_km": 59.95,
+      "eta_min": 60.39
+    },
+    "Tagarapuvalasa Bridge (NH-16)": {
+      "distance_km": 54.59,
+      "eta_min": 54.9
+    },
+    "Raghu Engineering College (Dakamarri)": {
+      "distance_km": 51.0,
+      "eta_min": 51.0
+    },
+    "Pendurthi": {
+      "distance_km": 102.24,
+      "eta_min": 96.49
+    },
+    "Kothavalasa": {
+      "distance_km": 110.6,
+      "eta_min": 103.62
+    },
+    "Bhogapuram (NH-16 Corridor)": {
+      "distance_km": 51.57,
+      "eta_min": 55.52
+    },
+    "Vizianagaram Government General Hospital (GGH)": {
+      "distance_km": 33.88,
+      "eta_min": 35.16
+    },
+    "Nellimarla": {
+      "distance_km": 37.88,
+      "eta_min": 38.89
+    },
+    "Srungavarapukota (S.Kota)": {
+      "distance_km": 134.2,
+      "eta_min": 124.88
+    },
+    "Gajapathinagaram": {
+      "distance_km": 10.97,
+      "eta_min": 9.68
+    },
+    "Cheepurupalli": {
+      "distance_km": 21.12,
+      "eta_min": 24.48
+    },
+    "Bobbili": {
+      "distance_km": 0.0,
+      "eta_min": 0.0
+    }
+  }
+}
