@@ -43,7 +43,7 @@ class VoiceSosHomePage extends StatefulWidget {
 }
 
 class _VoiceSosHomePageState extends State<VoiceSosHomePage> {
-  static const _defaultUrl = 'http://172.16.14.135:8000';
+  static const _defaultUrl = 'https://ap108-emergency-backend.onrender.com';
   static const _urlPrefKey = 'ap108_backend_url';
   static const _devPrefKey = 'ap108_device_id';
 
