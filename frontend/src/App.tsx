@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import {
-  ExternalLink,
   LogOut,
   Map as MapIcon,
   RefreshCw,
@@ -21,7 +20,6 @@ import {
 import { CommanderLogin } from './components/CommanderLogin';
 import { DispatchApproval } from './components/DispatchApproval';
 import { FleetResearchView } from './components/FleetResearchView';
-import { IntakePortal } from './components/IntakePortal';
 import { MobileSosApp } from './components/MobileSosApp';
 import { TacticalMap } from './components/TacticalMap';
 import { WeightsPanel } from './components/WeightsPanel';
@@ -33,9 +31,8 @@ export function App() {
   const [authUser, setAuthUser] = useState<CommanderUser | null>(() => getAuthUser());
   const [state, setState] = useState<AppStateResponse | null>(null);
   const [scenarios, setScenarios] = useState<ScenarioMeta[]>([]);
-  const [screen, setScreen] = useState<'command' | 'intake' | 'sos'>(() => {
+  const [screen, setScreen] = useState<'command' | 'sos'>(() => {
     if (window.location.pathname.includes('sos')) return 'sos';
-    if (window.location.pathname.includes('intake')) return 'intake';
     return 'command';
   });
   const [activeTab, setActiveTab] = useState<'command' | 'fleet' | 'weights'>('command');
@@ -118,9 +115,9 @@ export function App() {
     };
   }, [authToken]);
 
-  const switchScreen = (next: 'command' | 'intake' | 'sos') => {
+  const switchScreen = (next: 'command' | 'sos') => {
     setScreen(next);
-    const path = next === 'sos' ? '/sos' : next === 'intake' ? '/intake' : '/';
+    const path = next === 'sos' ? '/sos' : '/';
     window.history.replaceState(null, '', path);
   };
 
@@ -158,7 +155,6 @@ export function App() {
           setAuthUser(user);
           setError(null);
         }}
-        onSwitchToSos={() => switchScreen('sos')}
       />
     );
   }
@@ -330,22 +326,6 @@ export function App() {
               </>
             )}
 
-            <button
-              type="button"
-              onClick={() => switchScreen(screen === 'command' ? 'intake' : 'command')}
-              className="rounded-xl bg-[#A86438] px-4 py-1.5 text-xs font-bold text-[#FFFDF9] shadow-sm hover:bg-[#8B4D2B]"
-            >
-              {screen === 'command' ? '+ Mobile SOS / Intake' : '← Control Room'}
-            </button>
-            <a
-              href="/intake"
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-xl border border-[#7A4B36] bg-[#4A2C20] p-2 text-[#EBD7BE] hover:bg-[#5C3422]"
-              title="Open Intake Screen in separate browser window"
-            >
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
             {authUser && (
               <div className="flex items-center gap-1.5 rounded-xl border border-[#7A4B36] bg-[#1F110B] px-2.5 py-1 text-[11px] text-[#EBD7BE]">
                 <span className="hidden sm:inline">{authUser.email}</span>
@@ -371,15 +351,7 @@ export function App() {
         </div>
       )}
 
-      {screen === 'intake' ? (
-        <IntakePortal
-          resources={state.resources}
-          onStateSynced={setState}
-          onSwitchToCommand={() => switchScreen('command')}
-          onSwitchToSos={() => switchScreen('sos')}
-        />
-      ) : (
-        <main className="mx-auto max-w-[1540px] space-y-5 p-6">
+      <main className="mx-auto max-w-[1540px] space-y-5 p-6">
           {activeTab === 'command' && (
             <>
               {/* Strictly White, Beige & Brown Summary Strip */}
@@ -514,8 +486,7 @@ export function App() {
               </div>
             </div>
           )}
-        </main>
-      )}
+      </main>
     </div>
   );
 }

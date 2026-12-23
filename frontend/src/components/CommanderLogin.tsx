@@ -8,7 +8,6 @@ import {
   Mail,
   Settings,
   Shield,
-  Smartphone,
   User,
   UserPlus,
 } from 'lucide-react';
@@ -17,10 +16,9 @@ import { CommanderUser } from '../types';
 
 interface Props {
   onAuthenticated: (token: string, user: CommanderUser) => void;
-  onSwitchToSos: () => void;
 }
 
-export const CommanderLogin: React.FC<Props> = ({ onAuthenticated, onSwitchToSos }) => {
+export const CommanderLogin: React.FC<Props> = ({ onAuthenticated }) => {
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -249,18 +247,6 @@ export const CommanderLogin: React.FC<Props> = ({ onAuthenticated, onSwitchToSos
               : 'Verify Code & Create Account'}
             {!loading && <ArrowRight className="h-4 w-4" />}
           </button>
-
-          {/* Direct Citizen SOS Bypass */}
-          <div className="border-t border-[#E5D5C0] pt-4">
-            <button
-              type="button"
-              onClick={onSwitchToSos}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#CBB59D] bg-[#FAF4EC] px-4 py-2.5 text-xs font-bold text-[#5C3422] transition hover:bg-[#EFE3D3]"
-            >
-              <Smartphone className="h-4 w-4 text-[#8B4D2B]" />
-              Citizen Emergency? Open Rakshak-108 Voice SOS (/sos)
-            </button>
-          </div>
 
           {/* Optional Backend Server URL Toggle */}
           <div className="text-center">
